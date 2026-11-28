@@ -254,18 +254,28 @@ app.post('/api/career-applications',careerUpload.single('attachment'),async(req,
   }
 });
 
-app.post('/api/enquiries',upload.none(),async(req,res)=>{
+app.post('/api/enquiries',multer({limits:{fields:16,fieldSize:10000}}).none(),async(req,res)=>{
+  const body=req.body||{};
+  if(body._honey)return res.status(400).json({error:'Unable to accept this enquiry.'});
+  const fields=['name','email','phone','enquiry_type','interest','background','message','consent'];
+  for(const field of fields){
+    if(typeof body[field]!=='string'||!body[field].trim())return res.status(400).json({error:'Please complete all required enquiry fields and agree to be contacted.'});
+    body[field]=body[field].trim();
+  }
+  if(body.name.length>120||!validEmail(body.email)||body.email.length>254||!validPhone(body.phone)||body.message.length>3000||body.interest.length>200||body.enquiry_type.length>80||body.background.length>80||body.consent!=='Agreed'){
+    return res.status(400).json({error:'Please check your name, email, phone, message and consent.'});
+  }
   if(!resend || !process.env.EMAIL_FROM || !process.env.EMAIL_TO){
     return res.status(503).json({error:'Enquiry email service is not configured.'});
   }
 
-  const body=req.body||{};
-  const {name,email,phone,enquiry_type,interest,background,message,consent,category}=body;
+  const {name,email,phone,enquiry_type,interest,background,message,consent}=Object.fromEntries(fields.map(field=>[field,escapeHtml(body[field])]));
   try{
     const {error}=await resend.emails.send({
       from:process.env.EMAIL_FROM,
       to:process.env.EMAIL_TO,
-      subject:`New Vypax Enquiry: ${enquiry_type||category||'General'} - ${interest||'Website enquiry'}`,
+      replyTo:body.email,
+      subject:`New Vypax Enquiry: ${body.enquiry_type.replace(/[\r\n]/g,' ')} - ${body.interest.replace(/[\r\n]/g,' ')}`,
       html:`
         <h2>New Enquiry Received</h2>
         <p><strong>Name:</strong> ${name}</p>
@@ -304,7 +314,7 @@ app.use('/site',express.static(publicSite));
 if(fs.existsSync(site)) app.use(express.static(site));
 
 app.get(/^(?!\/api\/)(?!\/site\/).*$/, (req,res)=>{
-  const indexFile=path.join(__dirname,'..','frontend','index.html');
+  const indexFile=fs.existsSync(path.join(site,'index.html'))?path.join(site,'index.html'):path.join(__dirname,'..','frontend','index.html');
   if(fs.existsSync(indexFile)) return res.sendFile(indexFile);
   return res.status(404).send('Not found');
 });

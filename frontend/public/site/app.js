@@ -23,12 +23,12 @@ if(nav&&!nav.querySelector(".account-nav")){
   accountLink.textContent="Sign Up / Login";
   nav.append(accountLink);
 }
-function closeMenu(){menu.setAttribute("aria-expanded","false");nav.classList.remove("open")}
-menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open)});
-nav.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
+function closeMenu(){menu?.setAttribute("aria-expanded","false");nav?.classList.remove("open")}
+menu?.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav?.classList.toggle("open",open)});
+nav?.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 const dialog=document.querySelector("#certificate-dialog");const certificatePreview=document.querySelector(".certificate");if(certificatePreview)document.querySelector("#dialog-certificate").append(certificatePreview.cloneNode(true));
-document.querySelector("#show-certificate")?.addEventListener("click",()=>dialog.showModal());document.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
+document.querySelector("#show-certificate")?.addEventListener("click",()=>dialog?.showModal());document.querySelector(".dialog-close")?.addEventListener("click",()=>dialog?.close());
 // Submit enquiry to backend API and send email via Resend
 document.querySelector("#enquiry-form")?.addEventListener("submit",async e=>{
   if(location.protocol==="file:"){e.preventDefault();document.querySelector("#form-status").textContent="Please extract the website ZIP and double-click Launch Website.cmd. Email forms require a web server. Use the contact page to reach our team.";return}
@@ -47,7 +47,7 @@ document.querySelector("#enquiry-form")?.addEventListener("submit",async e=>{
       status.textContent="Form submitted successfully.";
       const recipient=form.querySelector(".enquiry-recipient");
       if(recipient)recipient.textContent="Form submitted successfully.";
-      try{form.reset();}catch(resetError){console.error("Enquiry submitted, but the form could not be reset.",resetError);}
+      try{form.reset();fillInterests();}catch(resetError){console.error("Enquiry submitted, but the form could not be reset.",resetError);}
     }else{
       status.textContent=data.error||"Failed to send enquiry. Please try again.";
     }

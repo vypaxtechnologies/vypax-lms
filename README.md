@@ -1,11 +1,11 @@
 # Vypax Technologies Website
 
-This project serves the Vypax Technologies website and its public pages. MongoDB Atlas is used for learner accounts and sessions.
+This project serves the Vypax Technologies website and its public pages. The current account implementation uses JSON files in `backend/data`; `connectDatabase` is a stub, so setting `MONGODB_URI` alone does not enable MongoDB.
 
 ## Stack
 - React + Vite for the website shell
 - Node.js + Express for serving the site, account authentication, and enquiry email delivery
-- MongoDB Atlas for persistent accounts and sessions
+- File-backed accounts and sessions (production requires persistent storage)
 - Resend for enquiry and application email delivery
 - Cloudflare Pages for the public static website deployment
 
@@ -16,7 +16,7 @@ This project serves the Vypax Technologies website and its public pages. MongoDB
 
 ## Run
 1. Install Node.js 20.19+ or 22+.
-2. Add `MONGODB_URI` from `.env.example` to your local `.env` and set it to your MongoDB Atlas connection string. Preserve any existing `.env` settings, and add the development machine's IP to the Atlas network access list.
+2. Copy `.env.example` to `.env` and provide your own email configuration when testing delivery. Preserve existing settings. Never copy another website's credentials or submission destinations.
 3. Run `npm install`.
 4. Run `npm run dev`.
 
@@ -34,5 +34,13 @@ Public enquiries, hackathon partnership enquiries, and paid internship applicati
 ## Cloudflare Pages and SEO
 
 For the Cloudflare Pages project, use the repository root as the project root, `npm run build` as the build command, and `frontend/dist` as the output directory. The frontend build generates the public page shells, `sitemap.xml`, `robots.txt`, and `404.html` from the route manifest in `frontend/src/seo-pages.js`. Publish the complete `frontend/dist` output; do not deploy only the Vite app shell.
+
+## Design and verification
+
+`frontend/public/site/water-glass.css` is the final shared blue/white theme; `water-glass.js` supplies accessible shared navigation behavior. Existing learning, quiz, account and application scripts remain responsible for functionality. The homepage follows the reference's section rhythm while retaining Vypax learning and hackathon content.
+
+Run `npm ci` and `npm --prefix frontend ci`, then `npm run build` and `npm test`. There are no separate lint or TypeScript checks configured. Tests check built route responses, shared assets, enquiry validation, separate application endpoints and missing email configuration without sending email.
+
+General enquiries, partnerships, careers and paid internship applications use the existing Vypax backend; local previews use the local `/api` proxy and production uses `https://vypax-lms-backend.onrender.com/api`. The existing communication registration form retains its separate Vypax FormSubmit destination. No Vypax form targets Qelviora. Email delivery requires real Vypax-owned Resend settings and must be verified in the deployed environment. A missing service reports an error and does not claim success.
 
 The sitemap uses `https://vypax.pages.dev/` as its canonical origin and lists extensionless paths, matching Cloudflare Pages' automatic `.html` normalization. After deployment, check `/sitemap.xml`, `/robots.txt`, and a nonexistent URL on the live Pages domain, then submit the sitemap in Google Search Console. Sitemap submission helps discovery but does not guarantee that Google will index any page.

@@ -7,7 +7,7 @@ const pagesByFile=new Map(ALL_SITE_PAGES.map(page=>[page.file,page]));
 const indexableFiles=new Set(SEO_PAGES.map(page=>page.file));
 
 function pageFromPath(path){
-  const clean=path.replace(/^\/+|\/+$/g,'');
+  const clean=path.replace(/^\/site\//,'/').replace(/^\/+|\/+$/g,'');
   if(!clean)return 'index.html';
   if(clean.includes('/'))return null;
   const file=clean.endsWith('.html')?clean:`${clean}.html`;
@@ -73,19 +73,27 @@ function App(){
   const onLoad=()=>{
     const w=frame.current?.contentWindow,d=frame.current?.contentDocument;
     if(!w||!d)return;
+    const loadedPage=pageFromPath(w.location.pathname);
+    if(loadedPage){
+      const target=pagesByFile.get(loadedPage).path+w.location.search+w.location.hash;
+      if(target!==location.pathname+location.search+location.hash)history.pushState({},'',target);
+      updatePageMetadata(loadedPage);
+    }
     const sync=()=>{
-      const path=w.location.pathname.replace('/site','')||'/';
+      const page=pageFromPath(w.location.pathname);
+      const path=pagesByFile.get(page)?.path||w.location.pathname;
       const target=path+(w.location.search||'')+(w.location.hash||'');
       const current=location.pathname+location.search+location.hash;
       if(target!==current)history.pushState({},'',target);
     };
     d.addEventListener('click',e=>{
       const a=e.target.closest?.('a');
-      if(a&&a.href&&new URL(a.href).origin===location.origin){
+      if(a&&a.href&&!a.hasAttribute('download')&&(!a.target||a.target==='_self')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&new URL(a.href).origin===location.origin){
         const u=new URL(a.href);
         if(u.pathname.startsWith('/site/')){
           const page=pageFromPath(u.pathname);
           if(!page)return;
+          if(u.pathname===w.location.pathname&&u.search===w.location.search)return;
           e.preventDefault();
           history.pushState({},'',pagesByFile.get(page).path+u.search+u.hash);
           setSrc(page?'/site/'+page+u.search+u.hash:null);
@@ -93,6 +101,7 @@ function App(){
       }
     });
     w.addEventListener('popstate',sync);
+    w.addEventListener('hashchange',sync);
   };
   if(!src)return <main className="not-found"><h1>Page not found</h1><p>The page you requested does not exist.</p><a href="/">Return to Vypax Technologies</a></main>;
   return <iframe ref={frame} className="site-frame" src={src} onLoad={onLoad} title="Vypax Technologies"/>;

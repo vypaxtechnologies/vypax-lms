@@ -1,4 +1,6 @@
-export const API_BASE_URL = 'https://vypax-lms-backend.onrender.com/api';
+// Development stays local; production uses only Vypax's existing API.
+export const API_BASE_URL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+  ? '/api' : 'https://vypax-lms-backend.onrender.com/api';
 
 export class ApiError extends Error {
   constructor(message, { status, contentType, isJson } = {}) {
