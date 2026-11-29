@@ -4,14 +4,14 @@ export const SEO_PAGES = [
   {
     file: 'index.html',
     path: '/',
-    title: 'Vypax Technologies | Training, Internships & Technology Services',
-    description: 'Explore Vypax career training, practical internships, hackathons and technology services for learners and businesses.'
+    title: 'Vypax Technologies | IT Services, Software & Automation',
+    description: 'Vypax Technologies provides website and app development, AI automation and digital growth services built around your business goals.'
   },
   {
     file: 'about.html',
     path: '/about',
-    title: 'About Vypax Technologies | EdTech & IT Services',
-    description: 'Learn about Vypax Technologies, its career training, project practice and technology services for learners and businesses.'
+    title: 'About Vypax Technologies | IT Services',
+    description: 'Meet Vypax Technologies, an IT services company building websites, applications, business automation and digital growth solutions.'
   },
   {
     file: 'services.html',
