@@ -37,7 +37,7 @@ For the Cloudflare Pages project, use the repository root as the project root, `
 
 ## Design and verification
 
-`frontend/public/site/water-glass.css` is the final shared blue/white theme; `water-glass.js` supplies accessible shared navigation behavior. Existing learning, quiz, account and application scripts remain responsible for functionality. The homepage follows the reference's section rhythm while retaining Vypax learning and hackathon content.
+`frontend/public/site/water-glass.css` is the final shared theme, adapted from the supplied Dark-Mode Kinetic reference: charcoal surfaces, lime/indigo accents and bold display typography. `water-glass.js` supplies accessible navigation, accent controls and decorative hero behavior. Existing learning, quiz, account and application scripts remain responsible for functionality. The homepage focuses on IT services; existing learning and hackathon pages remain accessible through the Learning menu.
 
 Run `npm ci` and `npm --prefix frontend ci`, then `npm run build` and `npm test`. There are no separate lint or TypeScript checks configured. Tests check built route responses, shared assets, enquiry validation, separate application endpoints and missing email configuration without sending email.
 
