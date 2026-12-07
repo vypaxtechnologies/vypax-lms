@@ -173,3 +173,85 @@ html body #service-cards article>.number,html body .cards article>.number{backgr
 html body.homepage :is(#services,#hackathons,#programs) .showcase .program-body>p{font-size:.9375rem!important;line-height:1.7!important}
 html body.homepage :is(#services,#hackathons,#programs) .showcase :is(.card-meta,.card-meta span,.card-meta b,.program-tags span,.status-chip,.skill-category){font-size:.75rem!important;line-height:1.55!important;white-space:normal!important}
 html body.homepage :is(#services,#hackathons,#programs) .showcase :is(.card-foot a,.card-foot span,.button){font-size:.875rem!important;line-height:1.55!important}
+/* Device typography: continuous sizes, with one scale for every page title. */
+:root{
+ --device-hero:clamp(3rem,calc(-1.125rem + 6vw),4rem);
+ --device-title:clamp(2rem,calc(1.2rem + 1.2vw),2.25rem);
+ --device-section:clamp(2rem,calc(1.14rem + 1.25vw),2.25rem);
+ --device-card:clamp(1.25rem,calc(1rem + .45vw),1.375rem);
+ --device-intro:clamp(1rem,calc(.75rem + .36vw),1.0625rem);
+ --text-card:var(--device-card);
+}
+html body main h1:not(:where(.certificate h1,.certificate-preview h1)),html body .program-hero h1,html body .hack-hero h1,html body .learning-hero h1,html body #learning-root>h1,html body .lesson-content h1,html body .account-box h1,html body .portal-gate h1{
+ font-family:Inter,"Segoe UI",sans-serif!important;font-size:var(--device-title)!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.025em!important;
+ max-width:100%;overflow-wrap:normal!important;word-break:normal!important;text-wrap:balance;
+}
+html body.homepage #home.water-hero h1{
+ font-family:Syne,"Arial Black",sans-serif!important;font-size:var(--device-hero)!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.035em!important;
+ overflow-wrap:normal!important;word-break:normal!important;text-wrap:balance;max-width:960px!important;
+}
+html body main h2:not(:where(.certificate h2,.certificate-preview h2,.lesson-sidebar h2,.learning-aside h2,.account-box h2,.portal-card h2,.portal-gate h2,.practice-quiz h2,.lesson-content h2)),html body .water-next h2{
+ font-size:var(--device-section)!important;line-height:1.22!important;letter-spacing:-.02em!important;overflow-wrap:normal!important;word-break:normal!important;text-wrap:balance;
+}
+html body .water-ai-grid h3,html body .course-card h3,html body #service-cards h3,html body .water-why-list h3,html body .water-process li h3,
+html body.homepage :is(#services,#hackathons,#programs) .showcase .program-body h3,html body.homepage :is(#services,#hackathons,#programs) .showcase .program-body h3 a{
+ font-size:var(--device-card)!important;line-height:1.4!important;overflow-wrap:normal!important;word-break:normal!important;text-wrap:pretty;
+}
+html body.homepage #home.water-hero .intro,html body .section-head>p,html body .section-heading>p,html body .intro,html body .lead{
+ font-size:var(--device-intro)!important;line-height:1.75!important;
+}
+html body .lesson-content p,html body .lesson-content li{font-size:1rem!important;line-height:1.75!important}
+html body .lesson-list a,html body .locked-label,html body .eyebrow,html body .hero-note{overflow-wrap:normal!important;word-break:normal!important}
+@media(min-width:651px) and (max-width:1099px){
+ :root{
+  --device-hero:clamp(2.125rem,calc(-.083rem + 5.436vw),3rem);
+  --device-title:clamp(1.875rem,calc(1.35rem + 1.3vw),2rem);
+  --device-section:clamp(1.75rem,calc(1rem + 1.85vw),2rem);
+  --device-card:1.25rem;--device-intro:1rem;
+ }
+}
+@media(max-width:650px){
+ :root{
+  --device-hero:clamp(1.875rem,calc(1rem + 4.6vw),2.125rem);
+  --device-title:clamp(1.75rem,calc(1.3rem + 2vw),1.875rem);
+  --device-section:clamp(1.625rem,calc(1.3rem + 1.5vw),1.75rem);
+  --device-card:clamp(1.125rem,calc(1rem + .75vw),1.25rem);--device-intro:1rem;
+ }
+ html body .lesson-sidebar h2,html body .learning-aside h2,html body .account-box h2,html body .portal-card h2,html body .portal-gate h2,html body .practice-quiz h2{font-size:1.25rem!important;line-height:1.4!important}
+ html body .lesson-content h2{font-size:1.25rem!important;line-height:1.4!important}
+ html body.homepage #home.water-hero .eyebrow{font-size:.75rem!important;letter-spacing:.035em!important}
+}
+/* Professional reading face: prevent the reference display font stretching text. */
+:root{--device-hero:3.5rem;--device-title:2.25rem;--device-section:2rem;--device-card:1.375rem;--device-intro:1rem}
+html body h1:not(:where(.certificate h1,.certificate-preview h1)),html body h2:not(:where(.certificate h2,.certificate-preview h2)),html body h3:not(:where(.certificate h3,.certificate-preview h3)),html body h4:not(:where(.certificate h4,.certificate-preview h4)),
+html body.homepage #home.water-hero h1,html body .water-ai-grid h3,html body .program-body h3,html body .course-card h3,html body #service-cards h3,html body .water-why-list h3,html body .water-process li h3,
+html body.homepage :is(#services,#hackathons,#programs) .showcase .program-body h3,html body.homepage :is(#services,#hackathons,#programs) .showcase .program-body h3 a{
+ font-family:Inter,"Segoe UI",sans-serif!important;font-weight:700!important;font-stretch:normal!important;letter-spacing:-.02em!important;
+}
+html body main h1:not(:where(.certificate h1,.certificate-preview h1)),html body .program-hero h1,html body .hack-hero h1,html body .learning-hero h1,html body #learning-root>h1{font-size:var(--device-title)!important;line-height:1.25!important}
+html body.homepage #home.water-hero h1{font-size:var(--device-hero)!important;line-height:1.14!important;max-width:100%!important;margin:20px 0!important;padding:0!important;transform:none!important;overflow-wrap:normal!important;text-wrap:balance}
+html body.homepage #home.water-hero,html body.homepage #home.water-hero .edtech-hero-content{min-width:0;box-sizing:border-box!important}
+html body.homepage #home.water-hero .edtech-hero-content{width:100%!important;max-width:960px!important;margin-left:0!important;padding:0!important}
+html body.homepage #home.water-hero{padding-inline:max(6%,calc((100vw - 1320px)/2))!important}
+html body dialog h1,html body dialog h2,html body .enquiry-popup h2,html body #popup-title,html body .subscribe-dialog h2{font-family:Inter,"Segoe UI",sans-serif!important;font-size:1.75rem!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.02em!important;overflow-wrap:normal!important;word-break:normal!important;max-width:100%;transform:none!important}
+html body dialog p,html body .enquiry-popup p,html body .subscribe-dialog p{font-family:Inter,"Segoe UI",sans-serif!important;font-size:1rem!important;line-height:1.65!important}
+html body .water-footer-brand p{font-family:Inter,"Segoe UI",sans-serif!important;font-weight:400!important}
+@media(min-width:651px) and (max-width:1099px){:root{--device-hero:2.75rem;--device-title:1.875rem;--device-section:1.75rem;--device-card:1.25rem}}
+@media(max-width:650px){
+ :root{--device-hero:2rem;--device-title:1.625rem;--device-section:1.5rem;--device-card:1.125rem}
+ html body.homepage #home.water-hero{padding-inline:6%!important}
+ html body dialog h1,html body dialog h2,html body .enquiry-popup h2,html body #popup-title,html body .subscribe-dialog h2{font-size:1.5rem!important;line-height:1.35!important}
+}
+/* Preserve the word boundary in headings whose source contains deliberate breaks. */
+html body .section-head h2 br,html body .section-heading h2 br{display:initial!important}
+
+/* Professional hero film with a static poster and readable copy. */
+html body.homepage #home.water-hero{overflow:hidden!important;background:#0a0a0c!important}
+html body.homepage #home.water-hero:before{display:none!important}
+html body.homepage #home.water-hero .hero-visual{position:absolute;inset:0;z-index:0;pointer-events:none;background:#0a0a0c url('assets/vypax-technology-hero-poster.jpg') center/cover no-repeat}
+html body.homepage #home.water-hero .hero-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.94),rgba(10,10,12,.84) 38%,rgba(10,10,12,.3) 74%,rgba(10,10,12,.16)),linear-gradient(0deg,rgba(10,10,12,.55),transparent 40%)}
+html body.homepage #home.water-hero .hero-background-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.82}
+html body.homepage #home.water-hero .edtech-hero-content{position:relative;z-index:2}
+html body.homepage #home.water-hero .hero-film-control{position:absolute;right:24px;bottom:18px;z-index:3;min-height:44px;max-width:calc(100% - 48px);padding:10px 14px;border:1px solid #ffffff40;border-radius:10px;background:#111115e6;color:#e8e8ee;font:500 12px/1.4 Inter,'Segoe UI',sans-serif;cursor:pointer}
+html body.homepage #home.water-hero .hero-film-control:disabled{cursor:default;opacity:.8}
+@media(max-width:650px){html body.homepage #home.water-hero{padding-bottom:86px!important}html body.homepage #home.water-hero .hero-visual{background-position:65% center}html body.homepage #home.water-hero .hero-background-film{object-position:65% center;opacity:.65}html body.homepage #home.water-hero .hero-visual:after{background:rgba(10,10,12,.7)}html body.homepage #home.water-hero .hero-film-control{right:6%;bottom:18px}}

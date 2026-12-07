@@ -37,7 +37,7 @@ For the Cloudflare Pages project, use the repository root as the project root, `
 
 ## Design and verification
 
-`frontend/public/site/water-glass.css` is the final shared theme, adapted from the supplied Dark-Mode Kinetic reference: charcoal surfaces, lime/indigo accents and bold display typography. `water-glass.js` supplies accessible navigation, accent controls and decorative hero behavior. Existing learning, quiz, account and application scripts remain responsible for functionality. The homepage focuses on IT services; existing learning and hackathon pages remain accessible through the Learning menu.
+`frontend/public/site/water-glass.css` is the final shared theme, adapted from the supplied Dark-Mode Kinetic reference: charcoal surfaces, lime/indigo accents and readable Inter typography scaled for mobile, tablet and laptop screens. `water-glass.js` supplies accessible navigation, accent controls and decorative hero behavior. The homepage uses a local generated technology poster and a muted 10-second motion loop with a pause/play control. Reduced-motion and data-saving preferences keep the still image until the visitor chooses to play. Existing learning, quiz, account and application scripts remain responsible for functionality. The homepage focuses on IT services; existing learning and hackathon pages remain accessible through the Learning menu.
 
 Run `npm ci` and `npm --prefix frontend ci`, then `npm run build` and `npm test`. There are no separate lint or TypeScript checks configured. Tests check built route responses, shared assets, enquiry validation, separate application endpoints and missing email configuration without sending email.
 

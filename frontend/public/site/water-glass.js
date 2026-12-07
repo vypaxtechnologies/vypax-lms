@@ -57,7 +57,6 @@
     fonts.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap';
     document.head.insertBefore(fonts, document.querySelector('link[href^="water-glass.css"]'));
   }
-  let renderAccent = () => {};
   const storageKey = 'vypax-accent';
   let accent = 'lime';
   try { if (localStorage.getItem(storageKey) === 'indigo') accent = 'indigo'; } catch { /* Storage may be unavailable. */ }
@@ -79,7 +78,6 @@
       document.documentElement.dataset.accent = value;
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       try { localStorage.setItem(storageKey, value); } catch { /* Selection still works for this visit. */ }
-      renderAccent();
     });
     controls.append(button);
     return button;
@@ -90,70 +88,59 @@
   });
   const hero = document.querySelector('body.homepage #home');
   if (!hero) return;
-  const canvas = document.createElement('canvas');
-  canvas.className = 'kinetic-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  hero.prepend(canvas);
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let width = 0, height = 0, raf = 0, visible = true, time = 0;
-  const points = Array.from({ length: 38 }, (_, index) => ({
-    x: ((index * 37 + 11) % 101) / 100,
-    y: ((index * 23 + 7) % 97) / 96,
-    phase: index * 1.72,
-    speed: .7 + (index % 5) * .1
-  }));
-  renderAccent = () => draw(time);
-  const updateSize = () => {
-    const rect = hero.getBoundingClientRect();
-    width = rect.width; height = rect.height;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw(time);
-  };
-  function draw(t) {
-    if (!ctx || !width) return;
-    ctx.clearRect(0, 0, width, height);
-    const rgb = accent === 'indigo' ? '99,102,241' : '204,255,0';
-    const positions = points.map(point => ({
-      x: point.x * width + Math.sin(t * .00015 * point.speed + point.phase) * 16,
-      y: point.y * height + Math.cos(t * .00012 + point.phase) * 18
-    }));
-    positions.forEach((point, index) => {
-      // Keep the text area quiet; the field gains density towards the right.
-      const strength = .12 + .38 * point.x / width;
-      ctx.fillStyle = `rgba(${rgb},${strength})`;
-      ctx.beginPath(); ctx.arc(point.x, point.y, index % 6 === 0 ? 2 : 1.2, 0, Math.PI * 2); ctx.fill();
-      for (let next = index + 1; next < positions.length; next++) {
-        const other = positions[next];
-        const distance = Math.hypot(point.x - other.x, point.y - other.y);
-        if (distance > 175) continue;
-        ctx.strokeStyle = `rgba(${rgb},${(1 - distance / 175) * strength * .25})`;
-        ctx.lineWidth = .6;
-        ctx.beginPath(); ctx.moveTo(point.x, point.y); ctx.lineTo(other.x, other.y); ctx.stroke();
-      }
-    });
-  }
-  function tick(t) {
-    raf = 0;
-    if (reduced.matches || document.hidden || !visible) return;
-    time = t;
-    draw(t);
-    raf = requestAnimationFrame(tick);
+  const media = document.createElement('div');
+  media.className = 'hero-visual';
+  media.setAttribute('aria-hidden', 'true');
+  const video = document.createElement('video');
+  video.className = 'hero-background-film';
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'none';
+  video.poster = 'assets/vypax-technology-hero-poster.jpg';
+  video.setAttribute('tabindex', '-1');
+  media.append(video);
+  hero.prepend(media);
+  const control = document.createElement('button');
+  control.type = 'button';
+  control.className = 'hero-film-control';
+  hero.append(control);
+  let visible = true;
+  let userPaused = false;
+  let failed = false;
+  let motionAllowed = false;
+  let needsGesture = false;
+  let dataSaver = Boolean(navigator.connection?.saveData);
+  try { userPaused = localStorage.getItem('vypax-hero-paused') === 'true'; } catch {}
+  function label() {
+    control.disabled = failed;
+    control.textContent = failed ? 'Video unavailable' : reduced.matches && !motionAllowed ? 'Play background video' : userPaused || dataSaver || needsGesture ? 'Play background video' : 'Pause background video';
+    control.setAttribute('aria-pressed', String((!reduced.matches || motionAllowed) && !userPaused && !dataSaver && !needsGesture && !failed));
+    control.setAttribute('aria-label', reduced.matches && !motionAllowed ? 'Play background video; motion is off by default for reduced motion' : control.textContent);
   }
   function sync() {
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-    draw(reduced.matches ? 0 : time);
-    if (!reduced.matches && !document.hidden && visible) raf = requestAnimationFrame(tick);
+    label();
+    if ((reduced.matches && !motionAllowed) || userPaused || dataSaver || document.hidden || !visible || failed) {
+      video.pause();
+      return;
+    }
+    if (!video.getAttribute('src')) video.src = 'assets/vypax-technology-hero.mp4';
+    video.play().then(() => { needsGesture = false; label(); }).catch(() => { needsGesture = true; label(); });
   }
-  new ResizeObserver(updateSize).observe(hero);
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, { threshold: 0 }).observe(hero);
-  reduced.addEventListener('change', sync);
+  control.addEventListener('click', () => {
+    userPaused = !((reduced.matches && !motionAllowed) || userPaused || dataSaver || needsGesture);
+    motionAllowed = true;
+    dataSaver = false;
+    needsGesture = false;
+    try { localStorage.setItem('vypax-hero-paused', String(userPaused)); } catch {}
+    sync();
+  });
+  video.addEventListener('error', () => { failed = true; label(); });
+  reduced.addEventListener('change', () => { motionAllowed = false; sync(); });
   document.addEventListener('visibilitychange', sync);
-  window.addEventListener('pagehide', () => { if (raf) cancelAnimationFrame(raf); });
-  updateSize(); sync();
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }).observe(hero);
+  window.addEventListener('pagehide', () => video.pause());
+  sync();
 })();

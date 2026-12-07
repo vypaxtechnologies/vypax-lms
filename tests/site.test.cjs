@@ -27,6 +27,14 @@ test('enquiries reject missing fields, invalid email, missing consent and bots',
   const response=await fetch(origin+'/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(valid)});
   assert.equal(response.status,503);assert.match((await response.json()).error,/not configured/);
 });
+test('hero media is available with the correct browser content types',async()=>{
+  for(const [asset,type] of [['vypax-technology-hero.mp4','video/mp4'],['vypax-technology-hero-poster.jpg','image/jpeg']]){
+    const response=await fetch(origin+'/site/assets/'+asset,{method:'HEAD'});
+    assert.equal(response.status,200,asset);
+    assert.match(response.headers.get('content-type')||'',new RegExp(type));
+    assert.ok(Number(response.headers.get('content-length'))>0,asset);
+  }
+});
 test('separate application endpoints reject incomplete requests and unknown APIs return JSON',async()=>{
   for(const route of ['hackathon-partners','paid-internship-applications']){
     const response=await fetch(origin+'/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});assert.equal(response.status,400);
