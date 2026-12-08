@@ -22,6 +22,8 @@ const allowedOrigins=new Set([
   'http://localhost:4173',
   'http://127.0.0.1:5173',
   'http://127.0.0.1:4173',
+  'http://localhost:5174',
+  'http://127.0.0.1:5174',
   'https://vypax.pages.dev'
 ].filter(Boolean));
 
@@ -120,7 +122,7 @@ const paidInternshipDomains=new Set([
   'internship-entrepreneurship'
 ]);
 
-async function sendPublicFormEmail(res,{title,subject,replyTo,fields,message}){
+async function sendPublicFormEmail(res,{title,subject,replyTo,fields,message,attachments}){
   if(!resend||!process.env.EMAIL_FROM||!process.env.EMAIL_TO){
     return res.status(503).json({error:'Form email service is not configured.'});
   }
@@ -130,6 +132,7 @@ async function sendPublicFormEmail(res,{title,subject,replyTo,fields,message}){
       from:process.env.EMAIL_FROM,
       to:process.env.EMAIL_TO,
       replyTo,
+      ...(attachments ? {attachments} : {}),
       subject,
       html:`<h2>${escapeHtml(title)}</h2><table cellpadding="6" cellspacing="0" border="1">${rows}</table>`,
       text:`${title}\n\n${fields.map(([label,value])=>`${label}: ${value}`).join('\n')}`
@@ -211,7 +214,7 @@ app.post('/api/paid-internship-applications',publicFormUpload,async(req,res)=>{
 });
 
 app.post('/api/career-applications',careerUpload.single('attachment'),async(req,res)=>{
-  if(!resend||!process.env.EMAIL_FROM||!(process.env.CAREER_EMAIL_TO||process.env.EMAIL_TO)){
+  if(!resend||!process.env.EMAIL_FROM||!process.env.EMAIL_TO){
     return res.status(503).json({error:'Career application email service is not configured.'});
   }
 
@@ -221,6 +224,7 @@ app.post('/api/career-applications',careerUpload.single('attachment'),async(req,
   if(missing.length)return res.status(400).json({error:`Please complete all required fields: ${missing.join(', ')}.`});
   if(!careerRoles.has(String(body.position).trim()))return res.status(400).json({error:'Please choose a valid open position.'});
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(body.email).trim()))return res.status(400).json({error:'Please provide a valid email address.'});
+  if(!validPhone(String(body.phone).trim()))return res.status(400).json({error:'Please provide a valid phone number.'});
   if(!/^\d{4}$/.test(String(body.graduation_year).trim()))return res.status(400).json({error:'Graduation year must contain four digits.'});
   if(!['Fresher','Experienced'].includes(body.experience_level))return res.status(400).json({error:'Please choose a valid experience level.'});
   if(body.experience_level==='Experienced'&&(!String(body.experience_years||'').trim()||!String(body.company||'').trim()||!String(body.job_title||'').trim())){
@@ -239,7 +243,7 @@ app.post('/api/career-applications',careerUpload.single('attachment'),async(req,
   try{
     const {error}=await resend.emails.send({
       from:process.env.EMAIL_FROM,
-      to:process.env.CAREER_EMAIL_TO||process.env.EMAIL_TO,
+      to:process.env.EMAIL_TO,
       replyTo:String(body.email).trim(),
       subject:`Career Application: ${String(body.position).trim()} — ${String(body.name).trim()}`,
       html:`<h2>New Career Application</h2><table cellpadding="6" cellspacing="0" border="1">${fields}</table><p>The applicant's résumé is attached.</p>`,
@@ -298,7 +302,37 @@ app.post('/api/enquiries',multer({limits:{fields:16,fieldSize:10000}}).none(),as
   }
 });
 
-app.get('/api/health',(req,res)=>res.json({ok:true}));
+app.post('/api/hackathon-enquiries',publicFormUpload,async(req,res)=>{
+  const body=req.body||{};
+  const name=String(body.name||'').trim(),email=String(body.email||'').trim();
+  const event=String(body.event||'').trim(),message=String(body.message||'').trim();
+  if(body._honey||name.length<2||name.length>120||email.length>254||!validEmail(email)||event.length>150||!message||message.length>3000||body.consent!=='Agreed'){
+    return res.status(400).json({error:'Please check your name, email, message and consent.'});
+  }
+  return sendPublicFormEmail(res,{title:'New Vypax Hackathon Enquiry',subject:'Vypax Hackathon Enquiry',replyTo:email,
+    fields:[['Name',name],['Email',email],['Event',event||'Not selected'],['Message',message],['Consent','Agreed']],
+    message:'Your hackathon enquiry was sent to Vypax.'});
+});
+
+app.post('/api/communication-registrations',careerUpload.single('attachment'),async(req,res)=>{
+  const body=req.body||{};
+  const keys=['name','email','phone','city','background','qualification','learning_goals','payer_name','payment_date','transaction_reference'];
+  if(body._honey||keys.some(key=>typeof body[key]!=='string'||!body[key].trim())||body.consent!=='Agreed'){
+    return res.status(400).json({error:'Please complete the registration fields and consent.'});
+  }
+  if(!validEmail(body.email.trim())||body.email.length>254||!validPhone(body.phone.trim())||keys.some(key=>body[key].length>(key==='learning_goals'?2000:254))||String(body.preferred_timing||'').length>150||!/^\d{4}-\d{2}-\d{2}$/.test(body.payment_date)){
+    return res.status(400).json({error:'Please check your registration details.'});
+  }
+  if(!req.file)return res.status(400).json({error:'Please attach your payment proof (PNG, JPG or PDF, up to 5 MB).'});
+  const filename=path.basename(req.file.originalname).replace(/[^\w.-]/g,'_');
+  if(!/\.(png|jpe?g|pdf)$/i.test(filename))return res.status(400).json({error:'Payment proof must be a PNG, JPG or PDF file.'});
+  return sendPublicFormEmail(res,{title:'Communication Skills Registration — Awaiting Verification',subject:'Vypax Communication Skills Registration — Manual Verification',replyTo:body.email.trim(),
+    fields:[['Program','Communication Skills — 3 months'],['Fee','INR 7999: Training INR 7000 + Registration INR 999'],['Payment status','Submitted for manual verification — not confirmed'],...keys.map(key=>[key.replaceAll('_',' '),body[key].trim()]),['Preferred timing',body.preferred_timing||'Not specified'],['Consent','Agreed']],
+    attachments:[{filename,content:req.file.buffer.toString('base64')}],
+    message:'Registration sent to Vypax for manual payment verification. Payment and enrolment are not yet confirmed.'});
+});
+
+app.get('/api/health',(req,res)=>res.json({ok:true,emailConfigured:Boolean(resend&&process.env.EMAIL_FROM&&process.env.EMAIL_TO)}));
 
 app.use('/api',(req,res)=>res.status(404).json({error:`API route not found: ${req.method} ${req.path}`}));
 app.use('/api',(error,req,res,next)=>{

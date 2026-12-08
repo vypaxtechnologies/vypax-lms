@@ -58,8 +58,8 @@
     document.head.insertBefore(fonts, document.querySelector('link[href^="water-glass.css"]'));
   }
   const storageKey = 'vypax-accent';
-  let accent = 'lime';
-  try { if (localStorage.getItem(storageKey) === 'indigo') accent = 'indigo'; } catch { /* Storage may be unavailable. */ }
+  let accent = 'indigo';
+  try { if (localStorage.getItem(storageKey) === 'lime') accent = 'lime'; } catch { /* Storage may be unavailable. */ }
   document.documentElement.dataset.accent = accent;
   const header = document.querySelector('header.water-header');
   const controls = document.createElement('div');
@@ -70,8 +70,8 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.setAccent = value;
-    button.setAttribute('aria-label', value === 'lime' ? 'Use Acid Lime accent' : 'Use Electric Indigo accent');
-    button.title = value === 'lime' ? 'Acid Lime' : 'Electric Indigo';
+    button.setAttribute('aria-label', value === 'lime' ? 'Use Acid Lime accent' : 'Use Violet accent');
+    button.title = value === 'lime' ? 'Acid Lime' : 'Violet';
     button.setAttribute('aria-pressed', String(value === accent));
     button.addEventListener('click', () => {
       accent = value;

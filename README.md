@@ -29,7 +29,7 @@ npm run build
 npm start
 ```
 
-Public enquiries, hackathon partnership enquiries, and paid internship applications are delivered using Resend and require `RESEND_API_KEY`, `EMAIL_FROM`, and `EMAIL_TO`. Career applications are also delivered using Resend with the applicant's résumé attached (PDF, DOC, or DOCX, up to 5 MB); they use `CAREER_EMAIL_TO` when set, or fall back to `EMAIL_TO`. For production, set `CLIENT_URL` to the public site origin and configure `MONGODB_URI` and `MONGODB_DATABASE` in the deployment environment.
+Public enquiries, hackathon partnership enquiries, and paid internship applications are delivered using Resend and require `RESEND_API_KEY`, `EMAIL_FROM`, and `EMAIL_TO`. Career applications are also delivered using Resend with the applicant's résumé attached (PDF, DOC, or DOCX, up to 5 MB); they use the same Vypax recipient configured in `EMAIL_TO`. For production, set `CLIENT_URL` to the public site origin and configure `MONGODB_URI` and `MONGODB_DATABASE` in the deployment environment.
 
 ## Cloudflare Pages and SEO
 
@@ -41,6 +41,10 @@ For the Cloudflare Pages project, use the repository root as the project root, `
 
 Run `npm ci` and `npm --prefix frontend ci`, then `npm run build` and `npm test`. There are no separate lint or TypeScript checks configured. Tests check built route responses, shared assets, enquiry validation, separate application endpoints and missing email configuration without sending email.
 
-General enquiries, partnerships, careers and paid internship applications use the existing Vypax backend; local previews use the local `/api` proxy and production uses `https://vypax-lms-backend.onrender.com/api`. The existing communication registration form retains its separate Vypax FormSubmit destination. No Vypax form targets Qelviora. Email delivery requires real Vypax-owned Resend settings and must be verified in the deployed environment. A missing service reports an error and does not claim success.
+General enquiries (including the guided popup), hackathon enquiries, partnerships, careers, paid internship applications and communication registrations use the existing Vypax backend; local previews use the local `/api` proxy and production uses `https://vypax-lms-backend.onrender.com/api`. No public form uses FormSubmit or targets Qelviora. All email handlers use `EMAIL_TO`; set it to `vypaxtechnologies@gmail.com` as confirmed by the owner. Career résumés and communication payment proofs are attached to their respective emails. Payment proof submission never confirms payment or enrolment.
+
+To enable delivery on the existing Render backend, configure a real Vypax-owned `RESEND_API_KEY`, a Resend-verified `EMAIL_FROM`, and `EMAIL_TO=vypaxtechnologies@gmail.com`, then deploy the backend. `/api/health` exposes only an `emailConfigured` boolean (not credentials); true means settings exist, not proof of inbox delivery. Verify a real submission and receipt after deployment. Missing settings return 503; provider failures return 502, and the frontend keeps the entered details for retry. The tests use an isolated local mail capture and do not send real email.
+
+Violet is the default accent, including before JavaScript loads. A visitor's explicit lime selection is retained.
 
 The sitemap uses `https://vypax.pages.dev/` as its canonical origin and lists extensionless paths, matching Cloudflare Pages' automatic `.html` normalization. After deployment, check `/sitemap.xml`, `/robots.txt`, and a nonexistent URL on the live Pages domain, then submit the sitemap in Google Search Console. Sitemap submission helps discovery but does not guarantee that Google will index any page.
