@@ -255,3 +255,9 @@ html body.homepage #home.water-hero .edtech-hero-content{position:relative;z-ind
 html body.homepage #home.water-hero .hero-film-control{position:absolute;right:24px;bottom:18px;z-index:3;min-height:44px;max-width:calc(100% - 48px);padding:10px 14px;border:1px solid #ffffff40;border-radius:10px;background:#111115e6;color:#e8e8ee;font:500 12px/1.4 Inter,'Segoe UI',sans-serif;cursor:pointer}
 html body.homepage #home.water-hero .hero-film-control:disabled{cursor:default;opacity:.8}
 @media(max-width:650px){html body.homepage #home.water-hero{padding-bottom:86px!important}html body.homepage #home.water-hero .hero-visual{background-position:65% center}html body.homepage #home.water-hero .hero-background-film{object-position:65% center;opacity:.65}html body.homepage #home.water-hero .hero-visual:after{background:rgba(10,10,12,.7)}html body.homepage #home.water-hero .hero-film-control{right:6%;bottom:18px}}
+/* Public business visibility is generated statically from site-features.js. */
+html body [data-learning-feature][hidden]{display:none!important}
+html[data-learning-visible=false] body .water-footer-grid{grid-template-columns:1.7fr 1.2fr 1fr!important}
+@media(max-width:650px){html[data-learning-visible=false] body .water-footer-grid{grid-template-columns:1fr 1fr!important}}
+
+html[data-learning-visible=false] body [data-learning-feature]{display:none!important}

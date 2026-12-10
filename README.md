@@ -20,7 +20,7 @@ This project serves the Vypax Technologies website and its public pages. The cur
 3. Run `npm install`.
 4. Run `npm run dev`.
 
-Login and sign-up are available from the **Login / Sign up** navigation link. Password reset emails require `RESEND_API_KEY` and `EMAIL_FROM`.
+Learning accounts remain available at `/account`, while the public business navigation hides learner sign-in. Password reset emails require `RESEND_API_KEY` and `EMAIL_FROM`.
 
 For production:
 ```bash
@@ -37,7 +37,7 @@ For the Cloudflare Pages project, use the repository root as the project root, `
 
 ## Design and verification
 
-`frontend/public/site/water-glass.css` is the final shared theme, adapted from the supplied Dark-Mode Kinetic reference: charcoal surfaces, lime/indigo accents and readable Inter typography scaled for mobile, tablet and laptop screens. `water-glass.js` supplies accessible navigation, accent controls and decorative hero behavior. The homepage uses a local generated technology poster and a muted 10-second motion loop with a pause/play control. Reduced-motion and data-saving preferences keep the still image until the visitor chooses to play. Existing learning, quiz, account and application scripts remain responsible for functionality. The homepage focuses on IT services; existing learning and hackathon pages remain accessible through the Learning menu.
+`frontend/public/site/water-glass.css` is the final shared theme, adapted from the supplied Dark-Mode Kinetic reference: charcoal surfaces, lime/indigo accents and readable Inter typography scaled for mobile, tablet and laptop screens. `water-glass.js` supplies accessible navigation, accent controls and decorative hero behavior. The homepage uses a local generated technology poster and a muted 10-second motion loop with a pause/play control. Reduced-motion and data-saving preferences keep the still image until the visitor chooses to play. Existing learning, quiz, account and application scripts remain responsible for functionality. The public website focuses on IT services. Learning, hackathon and account pages remain available at their direct URLs, with public promotion controlled by the feature flag described below.
 
 Run `npm ci` and `npm --prefix frontend ci`, then `npm run build` and `npm test`. There are no separate lint or TypeScript checks configured. Tests check built route responses, shared assets, enquiry validation, separate application endpoints and missing email configuration without sending email.
 
@@ -48,3 +48,11 @@ To enable delivery on the existing Render backend, configure a real Vypax-owned 
 Violet is the default accent, including before JavaScript loads. A visitor's explicit lime selection is retained.
 
 The sitemap uses `https://vypax.pages.dev/` as its canonical origin and lists extensionless paths, matching Cloudflare Pages' automatic `.html` normalization. After deployment, check `/sitemap.xml`, `/robots.txt`, and a nonexistent URL on the live Pages domain, then submit the sitemap in Google Search Console. Sitemap submission helps discovery but does not guarantee that Google will index any page.
+
+## Public business mode and restoring learning
+
+`frontend/public/site/site-features.js` is the single visibility flag. It currently sets `learning: false`. This hides learning navigation, learner sign-in, educational footer links, quizzes, certificates and the learning chatbot on the six public business routes. Job Careers and career applications remain public. Public enquiry choices are limited to business services and general enquiries; email handlers and destinations are unchanged.
+
+The existing 43 HTML pages, learning content, account logic, assessments, backend and data are preserved. Direct learning URLs such as `/skills`, `/lesson`, `/programs`, `/hackathons` and `/account` still work. Hiding promotion is not access control. While hidden, learning pages are omitted from the sitemap and receive `noindex,follow` metadata; public routes remain indexed.
+
+To restore learning promotion, set `learning: true`, then run `npm run build` (or `npm run dev` for local preview). The preparation step reversibly removes generated hidden/inert/disabled attributes from retained `data-learning-feature` markup. Deploy the entire resulting build. To hide it again, set the same flag to false and rebuild. Do not delete learning files or change email settings. `npm test` includes preservation, no-JavaScript visibility, route classification and sitemap checks for the current business mode.

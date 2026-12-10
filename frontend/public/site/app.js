@@ -97,7 +97,7 @@ function renderSkills(){if(!skillGrid||!skillSearch)return;const query=skillSear
 skillSearch?.addEventListener("input",renderSkills);
 document.querySelectorAll("[data-skill-category]").forEach(b=>b.addEventListener("click",()=>{skillCategory=b.dataset.skillCategory;document.querySelectorAll("[data-skill-category]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderSkills()}));renderSkills();
 // Carry a selected program or service between pages using URL parameters.
-if(type&&interest){const query=new URLSearchParams(location.search);const selectedType=query.get("type");if([...type.options].some(o=>o.value===selectedType)){type.value=selectedType;fillInterests()}const selectedInterest=query.get("interest");if([...interest.options].some(o=>o.value===selectedInterest))interest.value=selectedInterest;const message=query.get("message");if(message)document.querySelector('[name="message"]').value=message.slice(0,3000)}
+if(type&&interest){const query=new URLSearchParams(location.search);const selectedType=query.get("type");if([...type.options].some(o=>!o.disabled&&o.value===selectedType)){type.value=selectedType;fillInterests()}const selectedInterest=query.get("interest");if([...interest.options].some(o=>o.value===selectedInterest))interest.value=selectedInterest;const message=query.get("message");if(message)document.querySelector('[name="message"]').value=message.slice(0,3000)}
 
 // Cards move visually right to left. Autoplay pauses for hover, focus, interaction or reduced motion.
 window.initVypaxShowcases=()=>document.querySelectorAll(".showcase").forEach(row=>{

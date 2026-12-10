@@ -1,6 +1,10 @@
+import '../public/site/site-features.js';
+const learningVisible = globalThis.VYPAX_SITE_FEATURES.learning;
+const businessFiles = new Set(globalThis.VYPAX_SITE_FEATURES.businessPages);
+
 export const SITE_ORIGIN = 'https://vypax.pages.dev';
 
-export const SEO_PAGES = [
+export const CONTENT_PAGES = [
   {
     file: 'index.html',
     path: '/',
@@ -22,8 +26,8 @@ export const SEO_PAGES = [
   {
     file: 'contact.html',
     path: '/contact',
-    title: 'Contact Vypax | Training, Internships & IT Services',
-    description: 'Contact Vypax Technologies about career training, internships, hackathons, web development, AI automation and other IT services.'
+    title: 'Contact Vypax | IT Services & Project Enquiries',
+    description: 'Discuss website and app development, AI automation, digital growth and staffing requirements with Vypax Technologies.'
   },
   {
     file: 'careers.html',
@@ -219,6 +223,8 @@ export const SEO_PAGES = [
   }
 ];
 
+export const SEO_PAGES = CONTENT_PAGES.filter(page => learningVisible || businessFiles.has(page.file));
+
 export const NON_INDEXABLE_PAGES = [
   { file: 'account.html', title: 'Login & Sign Up | Vypax Technologies' },
   { file: 'portal.html', title: 'Learner Workspace | Vypax Technologies' },
@@ -230,7 +236,7 @@ export const NON_INDEXABLE_PAGES = [
 ];
 
 export const ALL_SITE_PAGES = [
-  ...SEO_PAGES,
+  ...CONTENT_PAGES,
   ...NON_INDEXABLE_PAGES.map(page => ({
     ...page,
     path: `/${page.file.replace(/\.html$/, '')}`,
