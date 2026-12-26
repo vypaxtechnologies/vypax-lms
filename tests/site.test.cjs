@@ -30,9 +30,12 @@ test('enquiries reject missing fields, invalid email, missing consent and bots',
   const response=await fetch(origin+'/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(valid)});
   assert.equal(response.status,503);assert.match((await response.json()).error,/not configured/);
 });
-test('the published site includes embedded imagery',async()=>{
-  const html=await (await fetch(origin+'/')).text();
-  assert.ok((html.match(/data:image\//g)||[]).length>=3);
+test('the published site serves its extracted imagery',async()=>{
+  for(const asset of ['og-vypax.jpg','staffing.jpg','it.jpg','vypax-logo-transparent.png']){
+    const response=await fetch(origin+'/assets/'+asset,{method:'HEAD'});
+    assert.equal(response.status,200,asset);
+    assert.match(response.headers.get('content-type')||'',/^image\//,asset);
+  }
 });
 test('separate application endpoints reject incomplete requests and unknown APIs return JSON',async()=>{
   for(const route of ['hackathon-partners','paid-internship-applications']){

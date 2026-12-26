@@ -1,29 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vypax Technologies | People. Technology. Business Growth.</title>
-  <meta name="description" content="Vypax Technologies — Build Beyond Limit. Your trusted partner for staffing, recruitment, payroll management, software development and digital growth across India and international markets." />
+  <title>Vypax Technologies | IT Services, SEO &amp; Recruitment</title>
+  <meta name="description" content="Vypax Technologies provides website and software development, SEO, Google Business Profile support, staffing and recruitment partnerships." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#071A35" />
+  <script>
+    // Apply an explicit preference before the page is painted.
+    try { document.documentElement.classList.toggle("dark", localStorage.getItem("vypax_theme_v2") !== "light"); } catch (_) {}
+  </script>
   <link rel="icon" type="image/png" href="data:image/png;base64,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" />
   <link rel="canonical" href="https://vypax.pages.dev/" />
 
   <!-- Open Graph & Social Metadata -->
   <meta property="og:locale" content="en_IN" />
-  <meta property="og:title" content="Vypax Technologies | People. Technology. Business Growth." />
-  <meta property="og:description" content="Your trusted partner for staffing, recruitment, payroll management, software development and digital growth. We help businesses find the right talent and build their digital future." />
+  <meta property="og:title" content="Vypax Technologies | IT Services, SEO &amp; Recruitment" />
+  <meta property="og:description" content="Vypax Technologies provides website and software development, SEO, Google Business Profile support, staffing and recruitment partnerships." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vypax.pages.dev/" />
   <meta property="og:site_name" content="Vypax Technologies" />
   <meta property="og:image" content="https://vypax.pages.dev/assets/og-vypax.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content="960" />
+  <meta property="og:image:height" content="540" />
   <meta property="og:image:alt" content="Vypax Technologies — Workforce Solutions &amp; IT Services" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vypax Technologies | People. Technology. Business Growth." />
-  <meta name="twitter:description" content="Your trusted partner for staffing, recruitment, payroll management, software development and digital growth." />
+  <meta name="twitter:title" content="Vypax Technologies | IT Services, SEO &amp; Recruitment" />
+  <meta name="twitter:description" content="Vypax Technologies provides website and software development, SEO, Google Business Profile support, staffing and recruitment partnerships." />
   <meta name="twitter:image" content="https://vypax.pages.dev/assets/og-vypax.jpg" />
 
   <!-- Google Search Console Verification (replace token once verified) -->
@@ -96,36 +100,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: '#071A35',
-            navyLight: '#0F2A52',
-            electric: '#1264F5',
-            electricDark: '#0B4FD1',
-            cyanBrand: '#20B8E6',
-            cloud: '#F4F7FC',
-            slateBrand: '#64748B',
-            ink: '#101828',
-            borderLight: '#E2E8F0'
-          },
-          fontFamily: {
-            heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
-            body: ['Inter', 'system-ui', 'sans-serif']
-          },
-          boxShadow: {
-            card: '0 4px 24px -4px rgba(7, 26, 53, 0.06), 0 1px 3px rgba(7, 26, 53, 0.04)',
-            cardHover: '0 16px 36px -8px rgba(18, 100, 245, 0.14), 0 4px 12px rgba(7, 26, 53, 0.06)',
-            nav: '0 8px 30px rgba(7, 26, 53, 0.08)'
-          }
-        }
-      }
-    };
-  </script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/utilities.css" />
 
   <style>
     :root {
@@ -304,6 +279,8 @@
     html.dark .logo-light-mode { display: none; }
     html:not(.dark) .logo-dark-mode { display: none; }
   </style>
+  <link rel="stylesheet" href="/site-ui.css" />
+  <script type="module" src="/site-ui.js"></script>
 </head>
 <body class="bg-white text-ink selection:bg-electric/15 selection:text-navy">
 
@@ -378,6 +355,8 @@
                     <div class="text-xs text-slateBrand">Websites, apps, CRM/ERP &amp; SaaS</div>
                   </div>
                 </a>
+                <a href="#/seo" data-nav="seo" class="block p-3 rounded-xl text-sm font-semibold text-navy hover:bg-cloud">SEO Services</a>
+                <a href="#/google-business-profile" data-nav="google-business-profile" class="block p-3 rounded-xl text-sm font-semibold text-navy hover:bg-cloud">Google Business Profile</a>
                 <a href="#/digital-growth" data-nav="digital-growth" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cloud transition-colors">
                   <div class="w-9 h-9 rounded-lg bg-cyanBrand/15 text-navy flex items-center justify-center shrink-0"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
                   <div>
@@ -453,6 +432,8 @@
         <div class="border-t border-borderLight/70 pt-2">
           <div class="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slateBrand">IT Services</div>
           <a href="#/development" class="block px-3 py-2 rounded-xl text-sm font-medium text-navy hover:bg-cloud">Development</a>
+          <a href="#/seo" class="block px-3 py-2 rounded-xl text-sm font-medium text-navy hover:bg-cloud">SEO Services</a>
+          <a href="#/google-business-profile" class="block px-3 py-2 rounded-xl text-sm font-medium text-navy hover:bg-cloud">Google Business Profile</a>
           <a href="#/digital-growth" class="block px-3 py-2 rounded-xl text-sm font-medium text-navy hover:bg-cloud">Digital Growth</a>
         </div>
 
@@ -483,7 +464,7 @@
   </header>
 
   <!-- DYNAMIC PAGE ROOT + SEMANTIC NOSCRIPT SEO FALLBACK -->
-  <main id="app-root" class="min-h-[65vh]">
+  <main id="app-root" tabindex="-1" class="min-h-[65vh]">
     <noscript>
       <div class="max-w-5xl mx-auto px-6 py-16 space-y-6">
         <h1 class="text-4xl font-bold text-navy">People. Technology. Business Growth.</h1>
@@ -576,6 +557,8 @@
           <h3 class="text-sm font-semibold text-white uppercase tracking-wider">IT Services</h3>
           <ul class="space-y-2.5 text-sm">
             <li><a href="#/development" class="hover:text-cyanBrand transition-colors">Development</a></li>
+            <li><a href="#/seo" class="hover:text-cyanBrand transition-colors">SEO Services</a></li>
+            <li><a href="#/google-business-profile" class="hover:text-cyanBrand transition-colors">Google Business Profile</a></li>
             <li><a href="#/digital-growth" class="hover:text-cyanBrand transition-colors">Digital Growth</a></li>
             <li><a href="#/portfolio-it" class="hover:text-cyanBrand transition-colors">IT Portfolio</a></li>
             <li><a href="#/contact?tab=it" class="hover:text-cyanBrand transition-colors">Start an IT Project</a></li>
@@ -644,9 +627,17 @@
        DATA CATALOG — TWO CORE PORTFOLIOS
        ============================================================ */
     const ROUTE_META = {
+      "seo": {
+  "title": "SEO Services | Vypax Technologies",
+  "desc": "Explore Vypax Technologies SEO services, including on-page SEO, technical improvements, content planning and search performance reporting."
+},
+      "google-business-profile": {
+  "title": "Google Business Profile Optimization | Vypax Technologies",
+  "desc": "Improve your local business presence with Vypax Technologies. Enquire about Google Business Profile setup, profile information, content and performance reporting."
+},
       'home': {
-        title: 'Vypax Technologies | People. Technology. Business Growth.',
-        desc: 'Your trusted partner for staffing, recruitment, payroll management, software development and digital growth across India and international markets.'
+        title: 'Vypax Technologies | IT Services, SEO & Recruitment',
+        desc: 'Vypax Technologies provides website and software development, SEO, Google Business Profile support, staffing and recruitment partnerships.'
       },
       'staffing': {
         title: 'Staffing Solutions | Workforce Solutions | Vypax Technologies',
@@ -707,6 +698,98 @@
     };
 
     const SERVICE_PAGES = {
+      "seo": {
+  "badge": "Portfolio 02 · IT Services",
+  "formType": "digital",
+  "breadcrumb": "SEO Services",
+  "title": "SEO Services",
+  "subtitle": "Build a clearer search presence with practical technical, content and on-page SEO support.",
+  "explanation": "Vypax Technologies helps businesses understand search visibility, improve website content and plan measurable SEO work. Scope and reporting are agreed around your website and business goals.",
+  "whoFor": [
+    "Businesses launching or improving a website",
+    "Service companies seeking relevant organic enquiries",
+    "Teams needing a clear SEO activity plan"
+  ],
+  "benefits": [
+    {
+      "title": "Website Review",
+      "desc": "Identify crawl, page structure and content issues that affect discoverability."
+    },
+    {
+      "title": "Content Planning",
+      "desc": "Align useful pages with the questions your customers search for."
+    },
+    {
+      "title": "Progress Reporting",
+      "desc": "Review agreed search visibility and enquiry measures over time."
+    }
+  ],
+  "included": [
+    "On-page SEO",
+    "Technical SEO recommendations",
+    "Keyword and content planning",
+    "Internal linking",
+    "Search performance reporting"
+  ],
+  "faqs": [
+    {
+      "q": "Can you guarantee first position on Google?",
+      "a": "No. Rankings vary. We focus on useful improvements and transparent reporting."
+    },
+    {
+      "q": "Can you help with an existing website?",
+      "a": "Yes. Share your website and goals so the team can discuss a suitable scope."
+    }
+  ],
+  "ctaTitle": "Discuss Your SEO Goals",
+  "ctaText": "Share your website and search goals through the digital enquiry form."
+},
+      "google-business-profile": {
+  "badge": "Portfolio 02 · IT Services",
+  "formType": "digital",
+  "breadcrumb": "Google Business Profile",
+  "title": "Google Business Profile Optimization",
+  "subtitle": "Present accurate business information and improve how customers discover your business locally.",
+  "explanation": "Vypax Technologies helps eligible businesses review and improve their Google Business Profile information, service descriptions and content. Profile changes depend on the owner’s access and Google’s review process.",
+  "whoFor": [
+    "Eligible local service businesses",
+    "Businesses updating an existing Google Business Profile",
+    "Teams coordinating local search and website information"
+  ],
+  "benefits": [
+    {
+      "title": "Accurate Information",
+      "desc": "Review business details, categories, services and hours with the owner."
+    },
+    {
+      "title": "Profile Content",
+      "desc": "Plan relevant photos, updates and service descriptions."
+    },
+    {
+      "title": "Local Reporting",
+      "desc": "Review available profile interactions and agree practical next steps."
+    }
+  ],
+  "included": [
+    "Profile information review",
+    "Category and service planning",
+    "Photo and update planning",
+    "Review response guidance",
+    "Profile performance reporting"
+  ],
+  "faqs": [
+    {
+      "q": "Can you help update an existing profile?",
+      "a": "Yes, when the business owner provides the appropriate access and confirms the details."
+    },
+    {
+      "q": "Does optimization guarantee a top Maps ranking?",
+      "a": "No. Google determines local results. We focus on accurate information and useful content."
+    }
+  ],
+  "ctaTitle": "Discuss Your Business Profile",
+  "ctaText": "Share your business website, location and profile goals using the digital enquiry form."
+},
       staffing: {
         badge: 'Portfolio 01 · Workforce Solutions',
         breadcrumb: 'Staffing Solutions',
@@ -979,7 +1062,7 @@
         const params = new URLSearchParams(parts[1] || '');
         return { route: ROUTE_META[route] ? route : 'home', params };
       }
-      const cleanPath = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+      const cleanPath = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').toLowerCase();
       const params = new URLSearchParams(window.location.search || '');
       if (cleanPath && ROUTE_META[cleanPath]) {
         return { route: cleanPath, params };
@@ -1009,7 +1092,8 @@
 
       const ldEl = document.getElementById('dynamic-route-ld');
       if (ldEl) {
-        const graph = [];
+        const graph = [{ '@type': 'WebPage', '@id': canonicalUrl + '#webpage',
+          url: canonicalUrl, name: meta.title, description: meta.desc }];
         if (route !== 'home') {
           const crumbName = (SERVICE_PAGES[route] && SERVICE_PAGES[route].breadcrumb) || meta.title.split('|')[0].trim();
           graph.push({
@@ -1019,6 +1103,9 @@
               { '@type': 'ListItem', 'position': 2, 'name': crumbName, 'item': canonicalUrl }
             ]
           });
+        }
+        if (SERVICE_PAGES[route]) {
+          graph.push({ '@type': 'Service', 'name': SERVICE_PAGES[route].title, 'description': meta.desc, 'url': canonicalUrl, 'provider': { '@id': 'https://vypax.pages.dev/#organization' } });
         }
         if (SERVICE_PAGES[route] && SERVICE_PAGES[route].faqs) {
           graph.push({
@@ -1042,7 +1129,7 @@
         el.classList.toggle('nav-link-active', el.getAttribute('data-nav') === normalized);
       });
       const workforceRoutes = ['staffing', 'recruitment', 'recruitment-partnerships', 'payroll'];
-      const itRoutes = ['development', 'digital-growth'];
+      const itRoutes = ['development', 'digital-growth', 'seo', 'google-business-profile'];
       const portRoutes = ['portfolio-workforce', 'portfolio-it'];
       document.querySelectorAll('[data-nav-group]').forEach(function (btn) {
         const g = btn.getAttribute('data-nav-group');
@@ -1369,10 +1456,10 @@
     }
 
     function renderLeadHub(activeTab, idPrefix) {
-      const tab = ['staffing', 'partnership', 'payroll', 'it', 'digital'].includes(activeTab) ? activeTab : 'staffing';
+      const tab = ['staffing', 'partnership', 'payroll', 'it', 'digital'].includes(activeTab) ? activeTab : 'partnership';
       const tabs = [
-        { id: 'staffing', label: 'Hire Talent', icon: 'users' },
         { id: 'partnership', label: 'Recruitment Partnership', icon: 'handshake' },
+        { id: 'staffing', label: 'Hire Talent', icon: 'users' },
         { id: 'payroll', label: 'Payroll Enquiry', icon: 'calculator' },
         { id: 'it', label: 'IT Development Project', icon: 'code-2' },
         { id: 'digital', label: 'Digital Marketing Enquiry', icon: 'trending-up' }
@@ -1405,7 +1492,7 @@
        COMPLETE HOMEPAGE — ALL 15 SECTIONS (SECTIONS 1–13 HERE + 14–15 PERSISTENT)
        ============================================================ */
     function renderHomePage(params) {
-      const initialTab = params.get('tab') || 'staffing';
+      const initialTab = params.get('tab') || 'partnership';
 
       const staffingList = [
         { icon: 'user-plus', title: 'Permanent Staffing', desc: 'Full-time hires aligned with your role requirements and team culture.' },
@@ -2472,7 +2559,7 @@
     }
 
     function renderContactPage(params) {
-      const activeTab = params.get('tab') || 'staffing';
+      const activeTab = params.get('tab') || 'partnership';
       return `
         <section class="hero-surface pt-10 pb-14 border-b border-borderLight">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2774,7 +2861,7 @@
             }
           });
         }, { threshold: 0.08 });
-        reveals.forEach(function (el) { io.observe(el); });
+        reveals.forEach(function (el) { el.classList.add('reveal-pending'); io.observe(el); });
       } else {
         reveals.forEach(function (el) { el.classList.add('visible'); });
       }
@@ -2801,6 +2888,7 @@
       updateSeoMeta(route);
       updateActiveNav(route);
       wireInteractive();
+      window.VypaxUI?.enhance(root);
 
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
@@ -2813,7 +2901,10 @@
         if (btn) btn.setAttribute('aria-expanded', 'false');
       }
 
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const anchor = !location.hash.startsWith("#/") && location.hash.slice(1);
+      const target = anchor && document.getElementById(anchor);
+      if (target) requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
+      else window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -2847,10 +2938,10 @@
       const a = e.target.closest('a[href]');
       if (!a) return;
       const href = a.getAttribute('href');
-      if (['#home-enquiry', '#service-enquiry', '#candidate-jobs', '#candidate-apply', '#track-application'].includes(href)) {
+      if (href && /^#[^/]/.test(href) && document.getElementById(href.slice(1))) {
         e.preventDefault();
         const target = document.getElementById(href.slice(1));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) { if (target.id === 'app-root') target.focus(); target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); }
       }
     });
 
@@ -2858,7 +2949,7 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
 
-    // Theme Toggle (Light / Dark Mode)
+    // Dark is the default; only a deliberate choice is stored.
     function applyTheme(mode) {
       const isDark = mode === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
@@ -2866,25 +2957,42 @@
       const sun = document.getElementById('theme-icon-sun');
       if (moon) moon.classList.toggle('hidden', isDark);
       if (sun) sun.classList.toggle('hidden', !isDark);
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#071A35' : '#FFFFFF');
-      try { localStorage.setItem('vypax_theme', mode); } catch (e) {}
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = isDark ? '#071A35' : '#FFFFFF';
+      const button = document.getElementById('theme-toggle-btn');
+      if (button) {
+        const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      }
     }
     (function initTheme() {
-      let saved = 'light';
-      try { saved = localStorage.getItem('vypax_theme') || 'light'; } catch (e) {}
-      applyTheme(saved === 'dark' ? 'dark' : 'light');
-      const tBtn = document.getElementById('theme-toggle-btn');
-      if (tBtn) {
-        tBtn.addEventListener('click', function () {
-          const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-          applyTheme(next);
-        });
-      }
+      applyTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      const button = document.getElementById('theme-toggle-btn');
+      if (button) button.addEventListener('click', function () {
+        const mode = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(mode);
+        try { localStorage.setItem('vypax_theme_v2', mode); } catch (_) {}
+      });
+      window.addEventListener('storage', function (event) {
+        if (event.key === 'vypax_theme_v2') applyTheme(event.newValue === 'light' ? 'light' : 'dark');
+      });
     })();
 
-    window.addEventListener('hashchange', renderApp);
-    window.addEventListener('DOMContentLoaded', renderApp);
+    function handleRouteChange() {
+      if (location.hash.startsWith('#/')) {
+        const target = location.hash.slice(2);
+        const route = target.split('?')[0] || 'home';
+        if (ROUTE_META[route]) {
+          const query = target.includes('?') ? '?' + target.split('?').slice(1).join('?') : '';
+          history.replaceState(null, '', (route === 'home' ? '/' : '/' + route) + query);
+        }
+      }
+      renderApp();
+    }
+    window.addEventListener('hashchange', handleRouteChange);
+    window.addEventListener('popstate', handleRouteChange);
+    window.addEventListener('DOMContentLoaded', handleRouteChange);
   })();
   </script>
 </body>

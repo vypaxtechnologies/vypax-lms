@@ -328,7 +328,7 @@ app.use('/api',(error,req,res,next)=>{
 });
 
 const site=path.join(__dirname,'..','frontend','dist');
-if(fs.existsSync(site)) app.use(express.static(site));
+if(fs.existsSync(site)) app.use(express.static(site,{extensions:['html']}));
 
 app.get(/^(?!\/api\/).*$/, (req,res)=>{
   const builtIndex=path.join(site,'index.html');
