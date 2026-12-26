@@ -20,16 +20,30 @@
     @media(max-width:600px){.admin-table th,.admin-table td{padding:10px 8px;font-size:13px}}
   </style>
 <link rel="stylesheet" href="water-glass.css?v=20261128">
-<script src="site-features.js"></script><meta name="robots" content="noindex,follow"></head>
+<script src="site-features.js"></script><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="portfolio-theme.css">
+</head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="water-header"><a class="brand" href="index.html" aria-label="Vypax Technologies home"><img class="brand-logo" src="logo.svg" alt="" width="54" height="54"><span>VYPAX<small>TECHNOLOGIES</small></span></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">☰</button><nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><details class="nav-dropdown"><summary>IT Services <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="services.html">All IT Services</a><a href="index.html#ai-solutions">AI &amp; Automation</a><a href="partner.html" data-learning-feature>Partner with Vypax</a></div></details><details class="nav-dropdown" data-learning-feature><summary>Learning <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="programs.html">Training programs</a><a href="internships.html">Internships</a><a href="skills.html">Skill library</a><a href="training.html#technology-quizzes">Practice quizzes</a><a href="hackathons.html">Hackathons</a><a href="career-path.html">Find your career path</a><a href="portal.html">Learner portal</a></div></details><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html#enquiry">Contact</a><a class="account-nav" href="account.html" data-learning-feature>Sign in</a></nav><a class="button water-header-cta" href="contact.html?type=IT%20Services#enquiry">Start a Project <span aria-hidden="true">↗</span></a></header>
+  <header class="water-header"><a class="brand" href="index.html" aria-label="Vypax Technologies home"><img class="brand-logo" src="logo.svg" alt="" width="54" height="54"><span>VYPAX<small>TECHNOLOGIES</small></span></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">☰</button><nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><details class="nav-dropdown"><summary>IT Services <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="services.html">All IT Services</a><a href="index.html#automation">AI &amp; Automation</a><a href="partner.html" data-learning-feature>Partner with Vypax</a></div></details><details class="nav-dropdown" data-learning-feature><summary>Learning <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel"><a href="programs.html">Training programs</a><a href="internships.html">Internships</a><a href="skills.html">Skill library</a><a href="training.html#technology-quizzes">Practice quizzes</a><a href="hackathons.html">Hackathons</a><a href="career-path.html">Find your career path</a><a href="portal.html">Learner portal</a></div></details><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html#enquiry">Contact</a><a class="account-nav" href="account.html" data-learning-feature>Sign in</a></nav><a class="button water-header-cta" href="contact.html?type=IT%20Services#enquiry">Start a Project <span aria-hidden="true">↗</span></a></header>
   <main id="main" class="section">
     <p class="eyebrow">VYPAX ADMINISTRATION</p>
-    <h1>Admin dashboard</h1>
+    <div class="admin-heading"><h1>Enquiry inbox</h1><button id="admin-logout" class="button outline" type="button" hidden>Sign out</button></div>
     <p id="admin-welcome" class="intro">Loading your dashboard…</p>
     <p id="admin-status" role="status"></p>
     <div id="admin-content" hidden>
+      <section class="admin-inbox" aria-labelledby="inbox-heading">
+        <div class="admin-inbox-heading"><div><h2 id="inbox-heading">Website enquiries</h2><p id="enquiry-count">Loading enquiries…</p></div><button id="enquiry-refresh" class="button outline" type="button">Refresh inbox</button></div>
+        <form id="enquiry-filters" class="admin-inbox-filters" role="search" aria-label="Filter enquiries">
+          <label>Search enquiries<input id="enquiry-search" name="q" type="search" maxlength="200" placeholder="Name, email or enquiry details"></label>
+          <label>Form type<select id="enquiry-type-filter" name="type"><option value="">All forms</option><option value="general">General enquiry</option><option value="consultation">Consultation requests</option><option value="hackathon">Hackathon enquiry</option><option value="partnership">Partnership</option><option value="internship">Internship application</option><option value="career">Career application</option><option value="communication">Communication registration</option></select></label>
+          <button class="button" type="submit">Apply filters</button>
+        </form>
+        <p id="enquiry-status" role="status" aria-live="polite"></p>
+        <div id="enquiry-list" class="admin-enquiry-list"></div>
+        <nav class="admin-inbox-pages" aria-label="Enquiry pages"><button id="enquiry-prev" type="button" class="button outline" disabled>Previous</button><span id="enquiry-page" aria-live="polite">Page 1</span><button id="enquiry-next" type="button" class="button outline" disabled>Next</button></nav>
+      </section>
+      <details class="admin-existing-overview" data-learning-feature>
+      <summary>Learner account overview</summary>
       <div class="admin-summary">
         <article><p class="eyebrow">LEARNER ACCOUNTS</p><strong id="learner-count">0</strong><p>Registered learner accounts</p></article>
         <article><p class="eyebrow">OPEN POSITIONS</p><strong id="position-count">0</strong><p>Current placement opportunities</p></article>
@@ -44,9 +58,11 @@
         </div>
         <p id="empty-learners" hidden>No learner accounts have been registered yet.</p>
       </section>
+      </details>
     </div>
   </main>
+  <footer class="water-footer"><div class="copyright"><span>© 2026 Vypax Technologies.</span><a href="index.html">Return to website</a><a class="admin-login-link" href="account.html?next=admin.html">Admin Login</a></div></footer>
   <script src="admin.js?v=20261009-auth-api" defer></script>
-<script src="water-glass.js?v=20261128" defer></script>
+<script src="water-glass.js?v=20261226" defer></script>
 </body>
 </html>

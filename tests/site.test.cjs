@@ -1,21 +1,28 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
-const { readFileSync, readdirSync } = require('node:fs');
+const { readFileSync, readdirSync, mkdtempSync, rmSync } = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const origin = 'http://127.0.0.1:5099';
 let server;
+const testData=mkdtempSync(path.join(os.tmpdir(),'vypax-site-test-'));
 before(async () => {
-  server = spawn(process.execPath, ['backend/server.js'], {env:{...process.env,PORT:'5099',RESEND_API_KEY:'',EMAIL_FROM:'',EMAIL_TO:'',MONGODB_URI:''},stdio:'ignore'});
-  for(let i=0;i<60;i++) {try {if((await fetch(origin+'/api/health')).ok)return;}catch{} await new Promise(resolve=>setTimeout(resolve,100));}
+  server = spawn(process.execPath, ['backend/server.js'], {env:{...process.env,PORT:'5099',RESEND_API_KEY:'',EMAIL_FROM:'',EMAIL_TO:'',ADMIN_EMAIL:'',ADMIN_PASSWORD:'',VYPAX_DATA_DIR:testData,MONGODB_URI:''},stdio:'ignore'});
+  for(let i=0;i<200;i++) {try {if((await fetch(origin+'/api/health')).ok)return;}catch{} await new Promise(resolve=>setTimeout(resolve,100));}
   throw new Error('Test server did not start');
 });
-after(()=>server?.kill());
+after(()=>{server?.kill();rmSync(testData,{recursive:true,force:true});});
 test('built public routes and assets are served', async()=>{
   for(const route of ['/', '/contact', '/programs', '/skills', '/lesson?skill=html&lesson=1', '/account', '/portal', '/internship-application', '/partner', '/career-application', '/site/water-glass.css', '/site/water-glass.js', '/sitemap.xml', '/robots.txt']){
     const response=await fetch(origin+route);assert.equal(response.status,200,route);
     const text=await response.text();assert.ok(text.length>50,route);
-    if(route==='/')assert.match(text,/\/assets\/index-.*\.js/);
+    if(route==='/'){
+      assert.match(text,/id="portfolio-hero-image"/);
+      assert.match(text,/src="\/site\/homepage-nexa\.bundle\.js/);
+      assert.match(text,/href="\/site\/homepage-portfolio\.css/);
+    }
+    if(route==='/contact')assert.match(text,/Contact Vypax/);
   }
 });
 test('enquiries reject missing fields, invalid email, missing consent and bots',async()=>{

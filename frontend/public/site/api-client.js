@@ -3,12 +3,15 @@ export const API_BASE_URL = ['localhost', '127.0.0.1', '[::1]'].includes(locatio
   ? '/api' : 'https://vypax-lms-backend.onrender.com/api';
 
 export class ApiError extends Error {
-  constructor(message, { status, contentType, isJson } = {}) {
+  constructor(message, { status, contentType, isJson, code, saved, enquiryId } = {}) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.contentType = contentType;
     this.isJson = isJson;
+    this.code = code;
+    this.saved = saved === true;
+    this.enquiryId = enquiryId;
   }
 }
 
@@ -52,7 +55,7 @@ export async function apiRequest(endpoint, options = {}) {
   if (!response.ok) {
     throw new ApiError(
       result?.error || `API request ${requestOptions.method || 'GET'} ${path} failed with HTTP ${response.status}.`,
-      { status: response.status, contentType, isJson: true }
+      { status: response.status, contentType, isJson: true, code:result?.code, saved:result?.saved, enquiryId:result?.enquiryId }
     );
   }
 

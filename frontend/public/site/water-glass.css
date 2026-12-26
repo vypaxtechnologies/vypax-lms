@@ -261,3 +261,27 @@ html[data-learning-visible=false] body .water-footer-grid{grid-template-columns:
 @media(max-width:650px){html[data-learning-visible=false] body .water-footer-grid{grid-template-columns:1fr 1fr!important}}
 
 html[data-learning-visible=false] body [data-learning-feature]{display:none!important}
+/* Administrator inbox: responsive private records, with no learner promotion. */
+html[data-admin-context=true] body :is(#assistant-launcher,#assistant-panel,#certificate-dialog){display:none!important}
+html body #admin-content[hidden],html body #admin-logout[hidden]{display:none!important}
+html body .admin-heading,html body .admin-inbox-heading,html body .admin-enquiry-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+html body .admin-heading h1{margin-top:0}
+html body .admin-inbox{margin-top:32px}
+html body .admin-inbox-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr) auto;gap:16px;align-items:end;margin:24px 0}
+html body .admin-inbox-filters label{display:flex;flex-direction:column;gap:8px;min-width:0}
+html body .admin-inbox-filters :is(input,select){width:100%}
+html body .admin-enquiry-list{display:grid;gap:16px}
+html body .admin-enquiry-card{padding:24px;border:1px solid var(--line);border-radius:12px;background:#16161a;min-width:0}
+html body .admin-enquiry-card h3{margin:0;font-size:1.125rem!important;line-height:1.4!important}
+html body .admin-email-status{flex-shrink:0;max-width:230px;border:1px solid var(--accent-border);border-radius:6px;padding:5px 9px;color:var(--accent);font-size:.75rem;line-height:1.5}
+html body .admin-enquiry-card :is(p,a,dt,dd,summary){overflow-wrap:anywhere;white-space:pre-wrap}
+html body .admin-enquiry-card .admin-enquiry-meta{font-size:.875rem!important;margin:12px 0}
+html body .admin-enquiry-reply{display:inline-block;min-height:44px;color:var(--accent);font-size:.875rem}
+html body .admin-enquiry-card summary{padding-block:12px;cursor:pointer;line-height:1.6}
+html body .admin-enquiry-fields{margin:8px 0 20px}
+html body .admin-enquiry-fields>div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:16px;padding-block:12px;border-top:1px solid var(--line)}
+html body .admin-enquiry-fields dt{font-weight:600;color:#a1a1aa}
+html body .admin-enquiry-fields dd{margin:0;min-width:0}
+html body .admin-inbox-pages{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+html body .admin-existing-overview{margin-top:48px}
+@media(max-width:700px){html body .admin-inbox-filters{grid-template-columns:1fr}html body .admin-enquiry-heading{flex-direction:column;gap:12px}html body .admin-enquiry-fields>div{grid-template-columns:1fr;gap:5px}html body .admin-enquiry-card{padding:18px}html body .admin-inbox-heading{flex-wrap:wrap}}

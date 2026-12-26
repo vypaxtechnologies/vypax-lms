@@ -1,0 +1,230 @@
+/* Corporate portfolio presentation, scoped to the public homepage. */
+html body.nexa-home {
+  --nx-ink:#102a49;
+  --nx-muted:#405772;
+  --nx-violet:#075acb;
+  --nx-light:#edf5ff;
+  --nx-line:#d5e3f1;
+  --nx-shadow:0 14px 38px rgba(16,42,73,.09);
+}
+html body.nexa-home .nx-header {
+  top:0;
+  width:100%;
+  height:76px;
+  margin:0;
+  padding-inline:max(4%,calc((100vw - 1320px)/2))!important;
+  border-radius:0;
+  border-width:0 0 1px!important;
+  background:rgba(255,255,255,.96)!important;
+  box-shadow:0 3px 16px rgba(16,42,73,.06);
+  backdrop-filter:blur(14px);
+}
+html body.nexa-home .nx-header nav>a:first-child,
+html body.nexa-home .nx-text-link,
+html body.nexa-home .nx-eyebrow {color:#075acb!important}
+html body.nexa-home .nx-header .water-header-cta,
+html body.nexa-home .nx-button:not(.nx-button-outline) {
+  background:#075acb!important;
+  border-color:#075acb!important;
+  color:#fff!important;
+  box-shadow:0 5px 15px rgba(7,90,203,.16);
+}
+html body.nexa-home .nx-button:not(.nx-button-outline):hover {background:#06499f!important}
+html body.nexa-home :focus-visible {outline-color:#075acb!important}
+html body.nexa-home .nx-hero {
+  position:relative;
+  isolation:isolate;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(28px,4vw,66px);
+  padding-block:clamp(44px,5.5vw,86px);
+}
+html body.nexa-home .nx-hero:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at 84% 18%,rgba(32,184,230,.15),transparent 42%),
+    radial-gradient(ellipse at 12% 85%,rgba(18,100,245,.09),transparent 43%),
+    linear-gradient(180deg,#fff,#f1f7fe);
+  border-bottom:1px solid #d5e3f1;
+  pointer-events:none;
+}
+html body.nexa-home .nx-hero h1 {
+  font-size:clamp(36px,4.1vw,64px)!important;
+  line-height:1.12!important;
+  letter-spacing:-.045em!important;
+  margin:20px 0;
+}
+html body.nexa-home .nx-hero-intro {font-size:clamp(16px,1.35vw,20px);line-height:1.65;max-width:580px}
+html body.nexa-home .nx-chip {background:#eaf3ff;border-color:#c6dcf8}
+html body.nexa-home .nx-hero-checks {border-color:#cdddec}
+html body.nexa-home .nx-hero-checks li {font-size:14px}
+html body.nexa-home .nx-hero-checks li:before {color:#075acb;border-color:#3985dd}
+html body.nexa-home .nx-portfolio-hero {
+  position:relative;
+  min-width:0;
+  background:#fff;
+  padding:9px;
+  border:1px solid #d5e3f1;
+  border-radius:25px;
+  box-shadow:0 20px 42px rgba(16,42,73,.16);
+}
+html body.nexa-home .nx-portfolio-hero img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1.65;
+  object-fit:cover;
+  border-radius:17px;
+}
+html body.nexa-home .nx-portfolio-hero:after {
+  content:"";
+  position:absolute;
+  inset:9px;
+  border-radius:17px;
+  background:linear-gradient(0deg,rgba(7,26,53,.65),transparent 55%);
+  pointer-events:none;
+}
+html body.nexa-home .nx-portfolio-overlay {
+  position:absolute;
+  z-index:1;
+  bottom:22px;
+  left:22px;
+  right:22px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+html body.nexa-home .nx-portfolio-overlay a {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+  min-height:66px;
+  padding:11px 14px;
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:13px;
+  background:rgba(255,255,255,.96);
+  color:#102a49!important;
+  font-size:clamp(12px,1.1vw,16px);
+  font-weight:700;
+  line-height:1.35;
+}
+html body.nexa-home .nx-portfolio-overlay a:nth-child(2) {background:rgba(7,26,53,.95);color:#fff!important}
+html body.nexa-home .nx-portfolio-overlay small {font-size:10px!important;letter-spacing:.09em;color:#075acb!important}
+html body.nexa-home .nx-portfolio-overlay a:nth-child(2) small {color:#8bdbf4!important}
+html body.nexa-home .nx-portfolio-intro {padding-block:clamp(42px,5vw,72px)}
+html body.nexa-home .nx-portfolio-intro .nx-section-heading {margin-bottom:0}
+html body.nexa-home .nx-brand-rule {width:56px;height:3px;margin:0 auto 18px;border-radius:4px;background:linear-gradient(90deg,#1264f5,#20b8e6)}
+html body.nexa-home .nx-portfolio-section,
+html body.nexa-home .nx-industries {background:#f2f7fd;border-block:1px solid #d5e3f1}
+html body.nexa-home .nx-portfolio-grid {display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+html body.nexa-home .nx-portfolio-grid article,
+html body.nexa-home .nx-workforce-grid article {
+  overflow:hidden;
+  background:#fff!important;
+  border:1px solid #d5e3f1!important;
+  border-radius:22px;
+  box-shadow:var(--nx-shadow);
+}
+html body.nexa-home .nx-portfolio-photo {display:block;overflow:hidden}
+html body.nexa-home .nx-portfolio-photo img {display:block;width:100%;height:clamp(160px,19vw,280px);object-fit:cover}
+html body.nexa-home .nx-portfolio-body {padding:clamp(22px,2.4vw,34px)}
+html body.nexa-home .nx-portfolio-body p,
+html body.nexa-home .nx-workforce-grid p {font-size:16px;line-height:1.65}
+html body.nexa-home .nx-workforce-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html body.nexa-home .nx-workforce-grid article {padding:26px}
+html body.nexa-home .nx-portfolio-number {display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#eaf3ff;color:#075acb;font-weight:700;margin-bottom:18px}
+html body.nexa-home .nx-industry-list {display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+html body.nexa-home .nx-industry-list span {padding:10px 17px;background:#fff;border:1px solid #d5e3f1;border-radius:24px;color:#173b61;font-size:15px;font-weight:600}
+html body.nexa-home .nx-enquiry {background:#edf5ff;border-color:#d5e3f1}
+html body.nexa-home #enquiry-form {border-color:#d5e3f1}
+html body.nexa-home .nx-footer {background:#f4f8fd!important}
+html body.nexa-home .kinetic-accent-controls {display:none!important}
+@media(max-width:1000px) {
+  html body.nexa-home .nx-header {height:70px;margin:0;border-radius:0}
+  html body.nexa-home .nx-header nav {top:70px;left:12px;right:12px}
+}
+@media(min-width:851px) and (max-width:1000px) {
+  html body.nexa-home .nx-header {gap:12px;padding-inline:20px!important}
+  html body.nexa-home .nx-header .menu {display:none!important}
+  html body.nexa-home .nx-header nav {
+    display:flex!important;
+    position:static;
+    flex-direction:row;
+    align-items:center;
+    gap:12px;
+    padding:0;
+    border:0;
+    box-shadow:none;
+    overflow:visible;
+  }
+  html body.nexa-home .nx-header nav>a,
+  html body.nexa-home .nx-header nav summary {font-size:12px!important;padding:8px 0!important}
+  html body.nexa-home .nx-header .nav-dropdown-panel {position:absolute;box-shadow:var(--nx-shadow)}
+  html body.nexa-home .nx-header-actions {margin-left:0;gap:7px}
+  html body.nexa-home .nx-language select {width:88px;font-size:12px!important;padding-inline:8px!important}
+  html body.nexa-home .nx-header .water-header-cta {font-size:12px!important;padding-inline:12px!important}
+}
+@media(max-width:760px) {
+  html body.nexa-home .nx-header {height:64px;padding-inline:14px!important}
+  html body.nexa-home .nx-header nav {top:64px}
+  html body.nexa-home .nx-hero {grid-template-columns:1fr;gap:24px;padding-block:36px}
+  html body.nexa-home .nx-hero h1 {font-size:clamp(34px,8.4vw,48px)!important}
+  html body.nexa-home .nx-hero-checks {display:flex;padding-top:16px;gap:8px 15px}
+  html body.nexa-home .nx-hero-checks li {font-size:12px}
+  html body.nexa-home .nx-portfolio-grid,
+  html body.nexa-home .nx-workforce-grid {grid-template-columns:1fr}
+  html body.nexa-home .nx-portfolio-overlay {bottom:16px;left:16px;right:16px;gap:7px}
+  html body.nexa-home .nx-portfolio-overlay a {min-height:50px;padding:7px 9px}
+  html body.nexa-home .nx-portfolio-overlay small {font-size:8px!important}
+}
+@media(max-width:420px) {
+  html body.nexa-home .nx-header .brand>span {font-size:13px!important}
+  html body.nexa-home .nx-header .brand small {font-size:6px!important}
+  html body.nexa-home .nx-hero .nx-button {font-size:13px!important}
+}
+/* The shared navigation rules also support older pages. Keep this header's
+   desktop and mobile layouts independent of their breakpoints. */
+html body.nexa-home header.water-header.nx-header nav {
+  display:flex!important;
+  position:static!important;
+  inset:auto!important;
+  flex:1;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  gap:clamp(10px,1.5vw,22px);
+  max-height:none;
+  overflow:visible;
+  background:transparent!important;
+  border:0;
+  box-shadow:none;
+}
+html body.nexa-home header.water-header.nx-header .menu {display:none!important}
+@media(max-width:850px) {
+  html body.nexa-home header.water-header.nx-header nav {
+    display:none!important;
+    position:absolute!important;
+    inset:100% 12px auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:0;
+    padding:12px 18px;
+    max-height:calc(100dvh - 85px);
+    overflow-y:auto;
+    background:#fff!important;
+    border:1px solid #d5e3f1;
+    border-radius:16px;
+    box-shadow:var(--nx-shadow);
+  }
+  html body.nexa-home header.water-header.nx-header nav.open {display:flex!important}
+  html body.nexa-home header.water-header.nx-header .menu {display:flex!important}
+  html body.nexa-home header.water-header.nx-header .nav-dropdown-panel {position:static;box-shadow:none}
+}

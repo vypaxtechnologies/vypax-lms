@@ -1,0 +1,65 @@
+/* Shared light corporate palette for retained Vypax pages. */
+html:has(body:not(.nexa-home)) {color-scheme:light;background:#fff}
+html body:not(.nexa-home) {
+  --ink:#102a49;
+  --muted:#405772;
+  --accent:#075acb;
+  --saffron:#075acb;
+  --bright:#1264f5;
+  --line:#d5e3f1;
+  --soft:#edf5ff;
+  background:#fff!important;
+  color:#102a49!important;
+}
+html body:not(.nexa-home) :is(h1,h2,h3,h4,strong) {color:#102a49!important}
+html body:not(.nexa-home) :is(p,small,.intro,.fine,.results) {color:#405772!important}
+html body:not(.nexa-home) :is(em,.eyebrow,.number) {color:#075acb!important}
+html body:not(.nexa-home) header.water-header {
+  background:rgba(255,255,255,.96)!important;
+  border-color:#d5e3f1!important;
+  box-shadow:0 3px 16px rgba(16,42,73,.06);
+}
+html body:not(.nexa-home) .brand,
+html body:not(.nexa-home) .brand small,
+html body:not(.nexa-home) header.water-header nav>a,
+html body:not(.nexa-home) header.water-header nav summary,
+html body:not(.nexa-home) .nav-dropdown-panel a {color:#102a49!important}
+html body:not(.nexa-home) .nav-dropdown-panel,
+html body:not(.nexa-home) .assistant-panel,
+html body:not(.nexa-home) dialog {
+  background:#fff!important;
+  border-color:#d5e3f1!important;
+  color:#102a49!important;
+}
+html body:not(.nexa-home) :is(.hero,.program-hero,.tinted,.enquiry,.services,.section) {
+  background:#f4f8fd!important;
+}
+html body:not(.nexa-home) :is(article,.course-card,.leader-card,.hero-panel,.form-card,.card) {
+  background:#fff!important;
+  border-color:#d5e3f1!important;
+  color:#102a49!important;
+}
+html body:not(.nexa-home) :is(input,select,textarea) {
+  background:#fff!important;
+  color:#102a49!important;
+  border-color:#b9cde1!important;
+  color-scheme:light;
+}
+html body:not(.nexa-home) :is(.button:not(.outline),.nav-path-button) {
+  background:#075acb!important;
+  border-color:#075acb!important;
+  color:#fff!important;
+}
+html body:not(.nexa-home) :is(.button.outline,.menu,.filters button,.showcase-controls button) {
+  background:#fff!important;
+  color:#102a49!important;
+  border-color:#d5e3f1!important;
+}
+html body:not(.nexa-home) :focus-visible {outline-color:#075acb!important}
+html body:not(.nexa-home) footer {
+  background:#f2f7fd!important;
+  color:#102a49!important;
+  border-color:#d5e3f1!important;
+}
+html body:not(.nexa-home) footer a {color:#075acb!important}
+html body:not(.nexa-home) .kinetic-accent-controls {display:none!important}

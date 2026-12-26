@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const express = require('express');
 const multer = require('multer');
 
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = path.resolve(process.env.VYPAX_DATA_DIR || path.join(__dirname, 'data'));
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
 const RESET_TOKENS_FILE = path.join(DATA_DIR, 'reset-tokens.json');
@@ -15,13 +15,10 @@ const PORTAL_CONTENT_FILE = path.join(PUBLIC_SITE_DIR, 'portal-content.json');
 const HACKATHON_DATA_FILE = path.join(PUBLIC_SITE_DIR, 'hackathons-data.json');
 const INTERNSHIP_ASSESSMENTS_FILE = path.join(PUBLIC_SITE_DIR, 'internship-assessments.json');
 
-const DEFAULT_ADMIN_EMAIL = 'admin@vypaxtechnologies.com';
-const DEFAULT_ADMIN_PASSWORD = 'Vypax@Admin2026!';
-
 function getConfiguredAdminCredentials() {
   return {
-    email: normalizeEmail(process.env.ADMIN_EMAIL || DEFAULT_ADMIN_EMAIL),
-    password: String(process.env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD)
+    email: normalizeEmail(process.env.ADMIN_EMAIL || ''),
+    password: String(process.env.ADMIN_PASSWORD || '')
   };
 }
 const DEFAULT_JOBS = [
@@ -37,10 +34,10 @@ function ensureStorage() {
   const users = readJson(USERS_FILE, []);
   const { email: adminEmail, password: adminPassword } = getConfiguredAdminCredentials();
 
-  if (!users.some((user) => normalizeEmail(user.email) === adminEmail)) {
+  if (adminEmail && adminPassword.length >= 12 && !users.some((user) => normalizeEmail(user.email) === adminEmail)) {
     const { salt, hash } = hashPassword(adminPassword);
     users.push({
-      id: 'admin-user',
+      id: 'admin_' + crypto.randomUUID(),
       name: 'Vypax Administrator',
       email: adminEmail,
       phone: '+91 0000000000',
@@ -351,6 +348,14 @@ function adminRequired(req, res, next) {
   if (req.user?.role !== 'ADMIN') {
     return res.status(403).json({ error: 'Administrator access is required.' });
   }
+  const configured = getConfiguredAdminCredentials();
+  if (!configured.email || configured.password.length < 12) {
+    return res.status(503).json({ error: 'Administrator credentials must be configured on the server.' });
+  }
+  // Old seeded accounts cannot expose enquiry data through a public default password.
+  if (normalizeEmail(req.user.email) !== configured.email || !verifyPassword(configured.password, req.user)) {
+    return res.status(403).json({ error: 'This account is not the configured administrator.' });
+  }
   next();
 }
 
@@ -411,12 +416,12 @@ function authRouter() {
     const { email: adminEmail, password: adminPassword } = getConfiguredAdminCredentials();
     let user = findUserByEmail(cleanEmail);
 
-    if (cleanEmail === adminEmail && String(password || '') === adminPassword) {
+    if (adminEmail && adminPassword.length >= 12 && cleanEmail === adminEmail && String(password || '') === adminPassword) {
       user = user || getUsers().find((item) => normalizeEmail(item.email) === adminEmail) || null;
       if (!user) {
         const adminHash = hashPassword(adminPassword);
         const adminUser = {
-          id: 'admin-user',
+          id: 'admin_' + crypto.randomUUID(),
           name: 'Vypax Administrator',
           email: adminEmail,
           phone: '+91 0000000000',
@@ -824,7 +829,18 @@ function portalRouter() {
 
 function adminRouter() {
   const router = express.Router();
+  router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
   router.use(authRequired, adminRequired);
+
+  router.get('/enquiries', (req,res)=>{
+    const page=Number(req.query.page||1),limit=Number(req.query.limit||25);
+    const q=req.query.q||'',type=req.query.type||'';
+    const types=['general','hackathon','partnership','internship','career','communication','consultation'];
+    if(!Number.isInteger(page)||page<1||!Number.isInteger(limit)||limit<1||limit>100||typeof q!=='string'||q.length>100||typeof type!=='string'||(type&&!types.includes(type))){
+      return res.status(400).json({error:'Please use a valid enquiry filter and page.'});
+    }
+    return res.json(require('./enquiries').listEnquiries({page,limit,q,type}));
+  });
 
   router.get('/overview', (req, res) => {
     const users = getUsers()

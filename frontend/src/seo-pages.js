@@ -8,8 +8,8 @@ export const CONTENT_PAGES = [
   {
     file: 'index.html',
     path: '/',
-    title: 'Vypax Technologies | IT Services, Software & Automation',
-    description: 'Vypax Technologies provides website and app development, AI automation and digital growth services built around your business goals.'
+    title: 'Vypax Technologies | Workforce Solutions & IT Services',
+    description: 'Vypax Technologies provides staffing, recruitment, payroll coordination, software development and digital growth services.'
   },
   {
     file: 'about.html',

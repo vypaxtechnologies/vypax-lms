@@ -5,6 +5,7 @@ const path=require('path');
 const fs=require('fs');
 const multer=require('multer');
 const {Resend}=require('resend');
+const {saveEnquiry,setEmailStatus}=require('./enquiries');
 const {authRouter,connectDatabase,getDatabase,portalRouter,paymentRouter,adminRouter}=require('./auth');
 
 const app=express();
@@ -122,9 +123,14 @@ const paidInternshipDomains=new Set([
   'internship-entrepreneurship'
 ]);
 
-async function sendPublicFormEmail(res,{title,subject,replyTo,fields,message,attachments}){
+async function sendPublicFormEmail(res,{type='general',title,subject,replyTo,fields,message,attachments}){
+  let enquiry;
+  try{enquiry=saveEnquiry({type,title,subject,replyTo,fields,attachments});}
+  catch(error){console.error('Unable to save enquiry:',error.message);return res.status(503).json({error:'Unable to save your enquiry. Please try again later.',code:'STORAGE_UNAVAILABLE',saved:false});}
+  const mark=status=>{try{setEmailStatus(enquiry.id,status);}catch(error){console.error('Unable to update enquiry email status:',error.message);}};
   if(!resend||!process.env.EMAIL_FROM||!process.env.EMAIL_TO){
-    return res.status(503).json({error:'Form email service is not configured.'});
+    mark('not-configured');
+    return res.status(503).json({error:'Your enquiry was saved for admin review, but the email service is not configured.',code:'EMAIL_NOT_CONFIGURED',saved:true,enquiryId:enquiry.id});
   }
   const rows=fields.map(([label,value])=>`<tr><th align="left">${escapeHtml(label)}</th><td>${escapeHtml(value).replace(/\r?\n/g,'<br>')}</td></tr>`).join('');
   try{
@@ -138,10 +144,12 @@ async function sendPublicFormEmail(res,{title,subject,replyTo,fields,message,att
       text:`${title}\n\n${fields.map(([label,value])=>`${label}: ${value}`).join('\n')}`
     });
     if(error)throw error;
-    return res.status(201).json({ok:true,message});
+    mark('sent');
+    return res.status(201).json({ok:true,message,enquiryId:enquiry.id});
   }catch(emailErr){
+    mark('failed');
     console.error(`Failed to send ${title.toLowerCase()} email:`,emailErr.message);
-    return res.status(502).json({error:'Failed to send your form. Please try again later.'});
+    return res.status(502).json({error:'Your enquiry was saved for admin review, but its email notification could not be sent.',code:'EMAIL_FAILED',saved:true,enquiryId:enquiry.id});
   }
 }
 
@@ -164,6 +172,7 @@ app.post('/api/hackathon-partners',publicFormUpload,async(req,res)=>{
   if(body.consent!=='Agreed')return res.status(400).json({error:'Please confirm the consent statement.'});
 
   return sendPublicFormEmail(res,{
+    type:'partnership',
     title:'New Hackathon Partnership Enquiry',
     subject:`Hackathon Partnership Enquiry: ${fields.interest}`,
     replyTo:fields.email,
@@ -198,6 +207,7 @@ app.post('/api/paid-internship-applications',publicFormUpload,async(req,res)=>{
 
   const domainName=fields.domain.replace(/^internship-/,'').split('-').map(word=>word==='ai'?'AI':word.charAt(0).toUpperCase()+word.slice(1)).join(' ');
   return sendPublicFormEmail(res,{
+    type:'internship',
     title:'New Paid Internship Application',
     subject:`Paid Internship Application: ${domainName}`,
     replyTo:fields.email,
@@ -214,10 +224,6 @@ app.post('/api/paid-internship-applications',publicFormUpload,async(req,res)=>{
 });
 
 app.post('/api/career-applications',careerUpload.single('attachment'),async(req,res)=>{
-  if(!resend||!process.env.EMAIL_FROM||!process.env.EMAIL_TO){
-    return res.status(503).json({error:'Career application email service is not configured.'});
-  }
-
   const body=req.body||{};
   const requiredFields=['position','name','email','phone','city','state','country','qualification','specialisation','institution','graduation_year','experience_level','skills','availability'];
   const missing=requiredFields.filter(field=>!String(body[field]||'').trim());
@@ -237,25 +243,11 @@ app.post('/api/career-applications',careerUpload.single('attachment'),async(req,
   const filename=path.basename(req.file.originalname).replace(/[^\w.-]/g,'_');
   if(!/\.(pdf|doc|docx)$/i.test(filename))return res.status(400).json({error:'Résumé must be a PDF, DOC or DOCX file.'});
 
-  const fields=careerApplicationFields
-    .map(([key,label])=>`<tr><th align="left">${escapeHtml(label)}</th><td>${escapeHtml(body[key]).replace(/\r?\n/g,'<br>')}</td></tr>`)
-    .join('');
-  try{
-    const {error}=await resend.emails.send({
-      from:process.env.EMAIL_FROM,
-      to:process.env.EMAIL_TO,
-      replyTo:String(body.email).trim(),
-      subject:`Career Application: ${String(body.position).trim()} — ${String(body.name).trim()}`,
-      html:`<h2>New Career Application</h2><table cellpadding="6" cellspacing="0" border="1">${fields}</table><p>The applicant's résumé is attached.</p>`,
-      text:`New Career Application\n\n${careerApplicationFields.map(([key,label])=>`${label}: ${String(body[key]||'')}`).join('\n')}\n\nThe applicant's résumé is attached.`,
-      attachments:[{filename,content:req.file.buffer.toString('base64')}]
-    });
-    if(error)throw error;
-    return res.status(201).json({ok:true,message:'Career application sent successfully. The Vypax team will review your application.'});
-  }catch(emailErr){
-    console.error('Failed to send career application email:',emailErr.message);
-    return res.status(502).json({error:'Failed to send career application. Please try again later.'});
-  }
+  return sendPublicFormEmail(res,{type:'career',title:'New Career Application',replyTo:String(body.email).trim(),
+    subject:`Career Application: ${String(body.position).trim()} — ${String(body.name).trim()}`,
+    fields:careerApplicationFields.map(([key,label])=>[label,String(body[key]||'')]),
+    attachments:[{filename,content:req.file.buffer.toString('base64')}],
+    message:'Career application sent successfully. The Vypax team will review your application.'});
 });
 
 app.post('/api/enquiries',multer({limits:{fields:16,fieldSize:10000}}).none(),async(req,res)=>{
@@ -269,37 +261,9 @@ app.post('/api/enquiries',multer({limits:{fields:16,fieldSize:10000}}).none(),as
   if(body.name.length>120||!validEmail(body.email)||body.email.length>254||!validPhone(body.phone)||body.message.length>3000||body.interest.length>200||body.enquiry_type.length>80||body.background.length>80||body.consent!=='Agreed'){
     return res.status(400).json({error:'Please check your name, email, phone, message and consent.'});
   }
-  if(!resend || !process.env.EMAIL_FROM || !process.env.EMAIL_TO){
-    return res.status(503).json({error:'Enquiry email service is not configured.'});
-  }
-
-  const {name,email,phone,enquiry_type,interest,background,message,consent}=Object.fromEntries(fields.map(field=>[field,escapeHtml(body[field])]));
-  try{
-    const {error}=await resend.emails.send({
-      from:process.env.EMAIL_FROM,
-      to:process.env.EMAIL_TO,
-      replyTo:body.email,
-      subject:`New Vypax Enquiry: ${body.enquiry_type.replace(/[\r\n]/g,' ')} - ${body.interest.replace(/[\r\n]/g,' ')}`,
-      html:`
-        <h2>New Enquiry Received</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone}</p>
-        <p><strong>Enquiry Type:</strong> ${enquiry_type}</p>
-        <p><strong>Interest:</strong> ${interest}</p>
-        <p><strong>Background:</strong> ${background}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message?.replace(/\n/g,'<br>')}</p>
-        <hr>
-        <p><small>Consent: ${consent}</small></p>
-      `
-    });
-    if(error) throw error;
-    return res.status(201).json({ok:true,message:'Enquiry email sent.'});
-  }catch(emailErr){
-    console.error('Failed to send enquiry email:',emailErr.message);
-    return res.status(502).json({error:'Failed to send enquiry email.'});
-  }
+  return sendPublicFormEmail(res,{type:'general',title:'New Vypax Enquiry',replyTo:body.email,
+    subject:`New Vypax Enquiry: ${body.enquiry_type.replace(/[\r\n]/g,' ')} - ${body.interest.replace(/[\r\n]/g,' ')}`,
+    fields:fields.map(field=>[field.replaceAll('_',' '),body[field]]),message:'Enquiry email sent.'});
 });
 
 app.post('/api/hackathon-enquiries',publicFormUpload,async(req,res)=>{
@@ -309,7 +273,7 @@ app.post('/api/hackathon-enquiries',publicFormUpload,async(req,res)=>{
   if(body._honey||name.length<2||name.length>120||email.length>254||!validEmail(email)||event.length>150||!message||message.length>3000||body.consent!=='Agreed'){
     return res.status(400).json({error:'Please check your name, email, message and consent.'});
   }
-  return sendPublicFormEmail(res,{title:'New Vypax Hackathon Enquiry',subject:'Vypax Hackathon Enquiry',replyTo:email,
+  return sendPublicFormEmail(res,{type:'hackathon',title:'New Vypax Hackathon Enquiry',subject:'Vypax Hackathon Enquiry',replyTo:email,
     fields:[['Name',name],['Email',email],['Event',event||'Not selected'],['Message',message],['Consent','Agreed']],
     message:'Your hackathon enquiry was sent to Vypax.'});
 });
@@ -326,10 +290,31 @@ app.post('/api/communication-registrations',careerUpload.single('attachment'),as
   if(!req.file)return res.status(400).json({error:'Please attach your payment proof (PNG, JPG or PDF, up to 5 MB).'});
   const filename=path.basename(req.file.originalname).replace(/[^\w.-]/g,'_');
   if(!/\.(png|jpe?g|pdf)$/i.test(filename))return res.status(400).json({error:'Payment proof must be a PNG, JPG or PDF file.'});
-  return sendPublicFormEmail(res,{title:'Communication Skills Registration — Awaiting Verification',subject:'Vypax Communication Skills Registration — Manual Verification',replyTo:body.email.trim(),
+  return sendPublicFormEmail(res,{type:'communication',title:'Communication Skills Registration — Awaiting Verification',subject:'Vypax Communication Skills Registration — Manual Verification',replyTo:body.email.trim(),
     fields:[['Program','Communication Skills — 3 months'],['Fee','INR 7999: Training INR 7000 + Registration INR 999'],['Payment status','Submitted for manual verification — not confirmed'],...keys.map(key=>[key.replaceAll('_',' '),body[key].trim()]),['Preferred timing',body.preferred_timing||'Not specified'],['Consent','Agreed']],
     attachments:[{filename,content:req.file.buffer.toString('base64')}],
     message:'Registration sent to Vypax for manual payment verification. Payment and enrolment are not yet confirmed.'});
+});
+
+app.post('/api/consultation-requests',multer({limits:{fields:12,fieldSize:10000}}).none(),async(req,res)=>{
+  const body=req.body||{};
+  const name=String(body.name||'').trim(),email=String(body.email||'').trim(),phone=String(body.phone||'').trim();
+  const company=String(body.company||'').trim(),meeting=String(body.meeting_type||''),date=String(body.date||''),time=String(body.time||'');
+  const message=String(body.message||'').trim();
+  const meetings={discovery:'Discovery conversation — 15 minutes',scoping:'Project scoping — 30 minutes',audit:'Technology review — 45 minutes'};
+  if(body._honey||name.length<2||name.length>120||email.length>254||!validEmail(email)||!validPhone(phone)||company.length>150||message.length>3000||!Object.hasOwn(meetings,meeting)||body.consent!=='Agreed'){
+    return res.status(400).json({error:'Please check your contact details, meeting type and consent.'});
+  }
+  const requested=Date.parse(`${date}T${time}:00+05:30`);
+  const dateOnly=Date.parse(date+'T00:00:00Z');
+  const validDate=/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(dateOnly)&&new Date(dateOnly).toISOString().slice(0,10)===date;
+  const weekday=validDate?new Date(dateOnly).getUTCDay():0;
+  if(!validDate||![1,2,3,4,5].includes(weekday)||!['09:30','11:00','13:30','15:00','16:30'].includes(time)||!Number.isFinite(requested)||requested<=Date.now()||requested>Date.now()+60*86400000){
+    return res.status(400).json({error:'Please choose a future weekday and a listed time within the next 60 days (India Standard Time).'});
+  }
+  return sendPublicFormEmail(res,{type:'consultation',title:'New Vypax Consultation Request',subject:'Vypax Consultation Request — Availability To Be Confirmed',replyTo:email,
+    fields:[['Name',name],['Email',email],['Phone',phone],['Company / project',company],['Meeting type',meetings[meeting]],['Preferred date',date],['Preferred time',time+' India Standard Time (UTC+05:30)'],['Request status','Preferred time only; Vypax must confirm availability.'],['Message',message],['Consent','Agreed']],
+    message:'Your consultation request was sent to Vypax. The team will confirm availability; this is not a confirmed appointment.'});
 });
 
 app.get('/api/health',(req,res)=>res.json({ok:true,emailConfigured:Boolean(resend&&process.env.EMAIL_FROM&&process.env.EMAIL_TO)}));
@@ -348,7 +333,11 @@ app.use('/site',express.static(publicSite));
 if(fs.existsSync(site)) app.use(express.static(site));
 
 app.get(/^(?!\/api\/)(?!\/site\/).*$/, (req,res)=>{
-  const indexFile=fs.existsSync(path.join(site,'index.html'))?path.join(site,'index.html'):path.join(__dirname,'..','frontend','index.html');
+  const route=/^\/([a-z0-9-]+)\/?$/i.exec(req.path);
+  const alias=route&&path.join(site,route[1]+'.html');
+  if(alias&&fs.existsSync(alias))return res.sendFile(alias);
+  const shell=path.join(site,'shell.html');
+  const indexFile=fs.existsSync(shell)?shell:fs.existsSync(path.join(site,'index.html'))?path.join(site,'index.html'):path.join(__dirname,'..','frontend','index.html');
   if(fs.existsSync(indexFile)) return res.sendFile(indexFile);
   return res.status(404).send('Not found');
 });
@@ -356,7 +345,7 @@ app.get(/^(?!\/api\/)(?!\/site\/).*$/, (req,res)=>{
 async function start(){
   const connected=await connectDatabase();
   if(!connected)console.warn('Using file-backed account storage without MongoDB.');
-  app.listen(PORT,()=>console.log(`Vypax website server running on http://localhost:${PORT}${getDatabase()?' (database enabled)':' (file-backed auth)'}`));
+  app.listen(PORT,process.env.VYPAX_HOST||'0.0.0.0',()=>console.log(`Vypax website server running on http://localhost:${PORT}${getDatabase()?' (database enabled)':' (file-backed auth)'}`));
 }
 start().catch(error=>{
   console.error('Failed to start server:',error.message);

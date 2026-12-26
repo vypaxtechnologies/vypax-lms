@@ -2,4 +2,6 @@ node_modules/
 frontend/node_modules/
 frontend/dist/
 .env
+backend/data/enquiries.json
+backend/data/enquiries.json.*.tmp
 *.log

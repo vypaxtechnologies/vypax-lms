@@ -7,11 +7,11 @@ const path=require('node:path');
 test('public email handlers preserve form data and attachments for the Vypax recipient',async()=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vypax-mail-'));
   const capture=path.join(dir,'mail.jsonl');
-  const server=spawn(process.execPath,['--require','./tests/mail-capture.cjs','backend/server.js'],{env:{...process.env,PORT:'5101',RESEND_API_KEY:'local-mock-only',EMAIL_FROM:'Vypax Test <test@example.com>',EMAIL_TO:'vypaxtechnologies@gmail.com',CAREER_EMAIL_TO:'',MAIL_CAPTURE_FILE:capture,MONGODB_URI:''},stdio:'ignore'});
+  const server=spawn(process.execPath,['--require','./tests/mail-capture.cjs','backend/server.js'],{env:{...process.env,PORT:'5101',RESEND_API_KEY:'local-mock-only',EMAIL_FROM:'Vypax Test <test@example.com>',EMAIL_TO:'vypaxtechnologies@gmail.com',ADMIN_EMAIL:'',ADMIN_PASSWORD:'',VYPAX_DATA_DIR:dir,MAIL_CAPTURE_FILE:capture,MONGODB_URI:''},stdio:'ignore'});
   const origin='http://127.0.0.1:5101';
   try{
     let ready=false;
-    for(let i=0;i<80;i++){try{if((await fetch(origin+'/api/health')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}
+    for(let i=0;i<200;i++){try{if((await fetch(origin+'/api/health')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}
     assert.ok(ready,'test server started');
     const basic={name:'Local Test',email:'person@example.com',phone:'+919000000000',consent:'Agreed'};
     const cases=[
@@ -35,6 +35,12 @@ test('public email handlers preserve form data and attachments for the Vypax rec
     assert.match(mails[4].text,/not confirmed/);
     assert.equal(mails[4].attachments[0].filename,'test.pdf');
     assert.equal(mails[5].attachments[0].filename,'test.pdf');
+    const saved=JSON.parse(fs.readFileSync(path.join(dir,'enquiries.json'),'utf8'));
+    assert.equal(saved.length,6);
+    assert.deepEqual(saved.map(item=>item.type),['general','hackathon','partnership','internship','communication','career']);
+    assert.ok(saved.every(item=>item.emailStatus==='sent'));
+    assert.equal(saved[4].attachmentNames[0],'test.pdf');
+    assert.ok(saved.every(item=>!Object.hasOwn(item,'attachments')),'attachment bytes are not stored in the inbox');
     const invalid=await fetch(origin+'/api/communication-registrations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cases[4][1],consent:''})});
     assert.equal(invalid.status,400);assert.equal(fs.readFileSync(capture,'utf8').trim().split('\n').length,6);
   }finally{server.kill();fs.rmSync(dir,{recursive:true,force:true});}

@@ -82,16 +82,19 @@
     controls.append(button);
     return button;
   });
-  if (header && !header.querySelector('.kinetic-accent-controls')) header.insertBefore(controls, header.querySelector('.water-header-cta'));
+  if (header && !header.querySelector('.kinetic-accent-controls')) header.append(controls);
   document.querySelectorAll('footer .copyright span').forEach(span => {
     if (span.textContent.trim() === 'Software that moves business forward..') span.textContent = 'Software that moves business forward.';
   });
   const hero = document.querySelector('body.homepage #home');
   if (!hero) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const media = document.createElement('div');
   media.className = 'hero-visual';
   media.setAttribute('aria-hidden', 'true');
+  hero.prepend(media);
+  // A still hero keeps the full business homepage free of video and play controls.
+  if (document.body.dataset.heroMedia === 'poster') return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const video = document.createElement('video');
   video.className = 'hero-background-film';
   video.muted = true;
@@ -102,7 +105,6 @@
   video.poster = 'assets/vypax-technology-hero-poster.jpg';
   video.setAttribute('tabindex', '-1');
   media.append(video);
-  hero.prepend(media);
   const control = document.createElement('button');
   control.type = 'button';
   control.className = 'hero-film-control';
