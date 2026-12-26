@@ -13,16 +13,12 @@ before(async () => {
   throw new Error('Test server did not start');
 });
 after(()=>{server?.kill();rmSync(testData,{recursive:true,force:true});});
-test('built public routes and assets are served', async()=>{
-  for(const route of ['/', '/contact', '/programs', '/skills', '/lesson?skill=html&lesson=1', '/account', '/portal', '/internship-application', '/partner', '/career-application', '/site/water-glass.css', '/site/water-glass.js', '/sitemap.xml', '/robots.txt']){
+test('the supplied site is served at home and its page URLs', async()=>{
+  for(const route of ['/','/contact','/staffing','/development','/careers','/about']){
     const response=await fetch(origin+route);assert.equal(response.status,200,route);
-    const text=await response.text();assert.ok(text.length>50,route);
-    if(route==='/'){
-      assert.match(text,/id="portfolio-hero-image"/);
-      assert.match(text,/src="\/site\/homepage-nexa\.bundle\.js/);
-      assert.match(text,/href="\/site\/homepage-portfolio\.css/);
-    }
-    if(route==='/contact')assert.match(text,/Contact Vypax/);
+    const html=await response.text();
+    assert.ok(html.includes('People. Technology. Business Growth.'),route);
+    assert.ok(html.includes('function renderApp()'),route);
   }
 });
 test('enquiries reject missing fields, invalid email, missing consent and bots',async()=>{
@@ -34,13 +30,9 @@ test('enquiries reject missing fields, invalid email, missing consent and bots',
   const response=await fetch(origin+'/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(valid)});
   assert.equal(response.status,503);assert.match((await response.json()).error,/not configured/);
 });
-test('hero media is available with the correct browser content types',async()=>{
-  for(const [asset,type] of [['vypax-technology-hero.mp4','video/mp4'],['vypax-technology-hero-poster.jpg','image/jpeg']]){
-    const response=await fetch(origin+'/site/assets/'+asset,{method:'HEAD'});
-    assert.equal(response.status,200,asset);
-    assert.match(response.headers.get('content-type')||'',new RegExp(type));
-    assert.ok(Number(response.headers.get('content-length'))>0,asset);
-  }
+test('the published site includes embedded imagery',async()=>{
+  const html=await (await fetch(origin+'/')).text();
+  assert.ok((html.match(/data:image\//g)||[]).length>=3);
 });
 test('separate application endpoints reject incomplete requests and unknown APIs return JSON',async()=>{
   for(const route of ['hackathon-partners','paid-internship-applications']){
@@ -48,12 +40,11 @@ test('separate application endpoints reject incomplete requests and unknown APIs
   }
   const response=await fetch(origin+'/api/not-a-route');assert.equal(response.status,404);assert.ok((await response.json()).error);
 });
-test('all public pages load the final shared theme; forms never target Qelviora',()=>{
-  const dir=path.join(__dirname,'../frontend/public/site');
-  const pages=readdirSync(dir).filter(file=>file.endsWith('.html'));
-  assert.equal(pages.length,43);
-  for(const file of pages){
-    const html=readFileSync(path.join(dir,file),'utf8');assert.match(html,/water-glass\.css/,file);assert.match(html,/water-glass\.js/,file);
-    for(const form of html.matchAll(/<form\b[^>]*>/gi))assert.doesNotMatch(form[0],/qelviora/i,file);
-  }
+test('production output contains the supplied frontend without the previous homepage bundle',()=>{
+  const dir=path.join(__dirname,'../frontend/dist');
+  assert.ok(readdirSync(dir).includes('index.html'));
+  const html=readFileSync(path.join(dir,'index.html'),'utf8');
+  assert.ok(html.includes('function renderApp()'));
+  assert.ok(!html.includes('homepage-nexa.bundle.js'));
+  assert.ok(!html.includes('qelviora'));
 });

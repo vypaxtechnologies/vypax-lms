@@ -328,16 +328,11 @@ app.use('/api',(error,req,res,next)=>{
 });
 
 const site=path.join(__dirname,'..','frontend','dist');
-const publicSite=path.join(__dirname,'..','frontend','public','site');
-app.use('/site',express.static(publicSite));
 if(fs.existsSync(site)) app.use(express.static(site));
 
-app.get(/^(?!\/api\/)(?!\/site\/).*$/, (req,res)=>{
-  const route=/^\/([a-z0-9-]+)\/?$/i.exec(req.path);
-  const alias=route&&path.join(site,route[1]+'.html');
-  if(alias&&fs.existsSync(alias))return res.sendFile(alias);
-  const shell=path.join(site,'shell.html');
-  const indexFile=fs.existsSync(shell)?shell:fs.existsSync(path.join(site,'index.html'))?path.join(site,'index.html'):path.join(__dirname,'..','frontend','index.html');
+app.get(/^(?!\/api\/).*$/, (req,res)=>{
+  const builtIndex=path.join(site,'index.html');
+  const indexFile=fs.existsSync(builtIndex)?builtIndex:path.join(__dirname,'..','frontend','index.html');
   if(fs.existsSync(indexFile)) return res.sendFile(indexFile);
   return res.status(404).send('Not found');
 });
