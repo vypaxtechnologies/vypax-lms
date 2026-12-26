@@ -28,6 +28,4 @@ The build pre-renders the public pages, creates a sitemap and robots file, and e
 
 ## Form delivery
 
-The supplied frontend uses FormSubmit with `vishnuchauhann911@gmail.com` as the enquiry destination. FormSubmit may require the owner to activate the address before delivery works. No live submission is made by the automated tests. The supplied frontend sends selected file names in the form summary; it does not upload the files through FormSubmit. The website provides a manual email fallback when delivery fails.
-
-The existing Node API and its separate email configuration remain in `backend/`. Its enquiry inbox does not receive submissions sent directly to FormSubmit.
+Website enquiry forms prepare an email to vishnuchauhann911@gmail.com. Visitors review and send it using their own email app, or copy the enquiry details. The site does not automatically transmit submissions. Resume files must be attached by the visitor. The separate Node API remains in backend/ with its own email configuration.

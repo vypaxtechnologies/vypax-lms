@@ -620,8 +620,7 @@
       phoneHref: 'tel:+918171770163',
       whatsappHref: 'https://wa.me/918171770163',
       linkedin: 'https://www.linkedin.com/company/vypax-technologies/',
-      formEmail: 'vishnuchauhann911@gmail.com',
-      endpoint: 'https://formsubmit.co/ajax/vishnuchauhann911@gmail.com'
+      formEmail: 'vishnuchauhann911@gmail.com'
     };
 
     /* ============================================================
@@ -2773,23 +2772,10 @@
           const leadSource = getLeadSource();
           const fd = new FormData(form);
           const entries = [];
-          const payload = {
-            _subject: 'New Vypax ' + (isCareer ? 'Candidate Application' : 'Business Enquiry') + ' [' + leadId + ']',
-            
-            _template: 'table',
-            Reference_ID: leadId,
-            Lead_Source: leadSource,
-            Submission_Date: new Date().toISOString()
-          };
-
           fd.forEach(function (val, key) {
             if (val instanceof File) {
-              if (val.name) {
-                payload[key] = val.name + ' (file selected — direct email attachment recommended)';
-                entries.push([key, val.name]);
-              }
+              if (val.name) entries.push([key, val.name + ' (attach this file to your email)']);
             } else {
-              payload[key] = val;
               entries.push([key, val]);
             }
           });
@@ -2804,43 +2790,17 @@
           statusEl.className = 'form-status rounded-xl p-4 text-sm bg-cloud border border-borderLight text-navy';
           statusEl.textContent = 'Sending your submission (' + leadId + ')...';
 
-          fetch(CONTACT.endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-          })
-          .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            if (data && (data.success === 'true' || data.success === true)) {
-              statusEl.className = 'form-status rounded-xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2';
-              statusEl.innerHTML = '<div class="font-bold">Submission Received · Reference ID: ' + escapeHtml(leadId) + '</div>' +
-                '<p>Thank you. Your submission has been dispatched to <strong>' + CONTACT.formEmail + '</strong>. Please save your Reference ID for follow-up.</p>';
-              form.reset();
-            } else {
-              throw new Error('Activation or delivery required');
-            }
-          })
-          .catch(function () {
-            statusEl.className = 'form-status rounded-xl p-4 text-sm bg-amber-50 border border-amber-200 text-amber-950 space-y-3';
-            statusEl.innerHTML =
-              '<div class="font-bold">Direct Email Delivery Required · Reference ID: ' + escapeHtml(leadId) + '</div>' +
-              '<p>Automated dispatch could not complete from this environment (or requires first-time FormSubmit activation on the live domain). Send your formatted details directly via email, WhatsApp, or copy them below:</p>' +
-              '<div class="flex flex-wrap gap-2.5">' +
-                '<a href="' + mailtoUrl + '" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-electric transition-colors">Send via Email App</a>' +
-                '<button type="button" class="copy-enquiry-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-amber-300 text-navy text-xs font-semibold hover:bg-cloud transition-colors">Copy Formatted Details</button>' +
-                '<a href="' + CONTACT.whatsappHref + '?text=' + encodeURIComponent(plainSummary) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors">Send via WhatsApp</a>' +
-              '</div>';
-            const copyBtn = statusEl.querySelector('.copy-enquiry-btn');
-            if (copyBtn) {
-              copyBtn.addEventListener('click', function () { copyTextFallback(plainSummary, copyBtn); });
-            }
-          })
-          .finally(function () {
-            submitBtn.disabled = false;
-          });
+          statusEl.className = 'form-status rounded-xl p-4 text-sm bg-cloud border border-borderLight text-navy space-y-3';
+          statusEl.innerHTML =
+            '<div class="font-bold">Email ready · Reference ID: ' + escapeHtml(leadId) + '</div>' +
+            '<p>Open your email app to review and send your enquiry to ' + CONTACT.formEmail + '. Your enquiry has not been sent yet.</p>' +
+            '<div class="flex flex-wrap gap-2.5">' +
+              '<a href="' + mailtoUrl + '" class="inline-flex items-center px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold">Open Email App</a>' +
+              '<button type="button" class="copy-enquiry-btn inline-flex items-center px-4 py-2 rounded-lg bg-white border border-borderLight text-navy text-xs font-semibold">Copy Enquiry Details</button>' +
+            '</div>';
+          const copyBtn = statusEl.querySelector('.copy-enquiry-btn');
+          if (copyBtn) copyBtn.addEventListener('click', function () { copyTextFallback(plainSummary, copyBtn); });
+          submitBtn.disabled = false;
         });
       });
 
