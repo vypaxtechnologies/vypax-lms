@@ -28,4 +28,6 @@ The build pre-renders the public pages, creates a sitemap and robots file, and e
 
 ## Form delivery
 
-Website enquiry forms prepare an email to vishnuchauhann911@gmail.com. Visitors review and send it using their own email app, or copy the enquiry details. The site does not automatically transmit submissions. Resume files must be attached by the visitor. The separate Node API remains in backend/ with its own email configuration.
+Website enquiries are handled by the Cloudflare Pages Function at /api/enquiries and sent to vishnuchauhann911@gmail.com through Resend. Configure RESEND_API_KEY and EMAIL_FROM in the Pages production environment. EMAIL_FROM must be permitted by Resend to deliver to the recipient. If delivery cannot be confirmed, visitors can use the email fallback. Resume file names are included in the summary; files must be attached separately by email. Automated tests use a mock provider and do not send live email.
+
+The separate Node API remains in backend/ with its own email configuration.

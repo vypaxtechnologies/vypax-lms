@@ -24,8 +24,8 @@ test('inline site JavaScript parses and embedded imagery is present',()=>{
 test('forms use the confirmed Vypax email destination',()=>{
   assert.ok(html.includes("email: 'vypaxtechnologies@gmail.com'"));
   assert.ok(html.includes("formEmail: 'vishnuchauhann911@gmail.com'"));
-  assert.ok(html.includes('Open Email App'));
-  assert.ok(html.includes('Your enquiry has not been sent yet.'));
+  assert.ok(html.includes("fetch('/api/enquiries'"));
+  assert.ok(html.includes('Submission received'));
   assert.ok(html.includes("const mailtoUrl = 'mailto:' + CONTACT.formEmail"));
   assert.ok(html.includes('vypax-enquiry-form'));
   assert.ok(html.includes('career-application-form'));

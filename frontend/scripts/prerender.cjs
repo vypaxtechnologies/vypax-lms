@@ -82,3 +82,6 @@ fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF
   routes.filter(r=>!['privacy','terms'].includes(r)).map(r=>'<url><loc>'+origin+(r==='home'?'/':'/'+r)+'</loc></url>').join('')+'</urlset>\n');
 fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 console.log('Pre-rendered '+routes.length+' pages and sitemap.');
+
+
+fs.writeFileSync(path.join(out,'_routes.json'),JSON.stringify({version:1,include:['/api/enquiries'],exclude:[]}));

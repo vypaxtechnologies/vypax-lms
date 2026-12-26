@@ -1153,7 +1153,7 @@
         <div class="pt-1">
           <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slateBrand cursor-pointer">
             <input type="checkbox" name="Privacy_Consent" required class="mt-0.5 w-4 h-4 rounded border-slate-300 text-electric focus:ring-electric" />
-            <span>I agree that Vypax Technologies may process these details to respond to my business enquiry in accordance with the <a href="#/privacy" class="text-electric underline hover:text-electricDark">Privacy Policy</a>. <span class="text-red-500">*</span></span>
+            <span>I agree that Vypax Technologies may process these details through Resend to respond to my business enquiry in accordance with the <a href="#/privacy" class="text-electric underline hover:text-electricDark">Privacy Policy</a>. <span class="text-red-500">*</span></span>
           </label>
         </div>
       `;
@@ -2790,17 +2790,45 @@
           statusEl.className = 'form-status rounded-xl p-4 text-sm bg-cloud border border-borderLight text-navy';
           statusEl.textContent = 'Sending your submission (' + leadId + ')...';
 
-          statusEl.className = 'form-status rounded-xl p-4 text-sm bg-cloud border border-borderLight text-navy space-y-3';
-          statusEl.innerHTML =
-            '<div class="font-bold">Email ready · Reference ID: ' + escapeHtml(leadId) + '</div>' +
-            '<p>Open your email app to review and send your enquiry to ' + CONTACT.formEmail + '. Your enquiry has not been sent yet.</p>' +
-            '<div class="flex flex-wrap gap-2.5">' +
-              '<a href="' + mailtoUrl + '" class="inline-flex items-center px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold">Open Email App</a>' +
-              '<button type="button" class="copy-enquiry-btn inline-flex items-center px-4 py-2 rounded-lg bg-white border border-borderLight text-navy text-xs font-semibold">Copy Enquiry Details</button>' +
-            '</div>';
-          const copyBtn = statusEl.querySelector('.copy-enquiry-btn');
-          if (copyBtn) copyBtn.addEventListener('click', function () { copyTextFallback(plainSummary, copyBtn); });
-          submitBtn.disabled = false;
+          const payload = Object.fromEntries(entries);
+          payload.Reference_ID = leadId;
+          payload.Lead_Source = leadSource;
+          payload.Submission_Date = new Date().toISOString();
+          const controller = new AbortController();
+          const timer = setTimeout(function () { controller.abort(); }, 30000);
+          fetch('/api/enquiries', {
+            method: 'POST',
+            signal: controller.signal,
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (!res.ok) throw new Error('Delivery unavailable');
+            return res.json();
+          }).then(function (data) {
+            if (!data || data.ok !== true) throw new Error('Delivery unconfirmed');
+            statusEl.className = 'form-status rounded-xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2';
+            statusEl.innerHTML = '<div class="font-bold">Submission received · Reference ID: ' + escapeHtml(leadId) + '</div>' +
+              '<p>Your enquiry was accepted for email delivery. Please save your reference ID.</p>';
+            if (isCareer && fd.get('Resume_File') instanceof File && fd.get('Resume_File').name) {
+              const link = document.createElement('a');
+              link.href = mailtoUrl;
+              link.className = 'underline font-semibold';
+              link.textContent = 'Email your résumé separately and attach the file';
+              statusEl.appendChild(link);
+            }
+            form.reset();
+          }).catch(function () {
+            statusEl.className = 'form-status rounded-xl p-4 text-sm bg-amber-50 border border-amber-200 text-amber-950 space-y-3';
+            statusEl.innerHTML = '<div class="font-bold">Delivery unconfirmed · Reference ID: ' + escapeHtml(leadId) + '</div>' +
+              '<p>We could not confirm delivery. Check before retrying to avoid a duplicate, or send your details directly by email.</p>' +
+              '<div class="flex flex-wrap gap-2.5"><a href="' + mailtoUrl + '" class="inline-flex items-center px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold">Open Email App</a>' +
+              '<button type="button" class="copy-enquiry-btn inline-flex items-center px-4 py-2 rounded-lg bg-white border border-amber-300 text-navy text-xs font-semibold">Copy Enquiry Details</button></div>';
+            const copyBtn = statusEl.querySelector('.copy-enquiry-btn');
+            if (copyBtn) copyBtn.addEventListener('click', function () { copyTextFallback(plainSummary, copyBtn); });
+          }).finally(function () {
+            clearTimeout(timer);
+            submitBtn.disabled = false;
+          });
         });
       });
 
