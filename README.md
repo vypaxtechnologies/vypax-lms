@@ -28,6 +28,6 @@ The build pre-renders the public pages, creates a sitemap and robots file, and e
 
 ## Form delivery
 
-The supplied frontend uses FormSubmit with `vypaxtechnologies@gmail.com` as the destination. FormSubmit may require the owner to activate the address before delivery works. No live submission is made by the automated tests. The supplied frontend sends selected file names in the form summary; it does not upload the files through FormSubmit. The website provides a manual email fallback when delivery fails.
+The supplied frontend uses FormSubmit with `vishnuchauhann911@gmail.com` as the enquiry destination. FormSubmit may require the owner to activate the address before delivery works. No live submission is made by the automated tests. The supplied frontend sends selected file names in the form summary; it does not upload the files through FormSubmit. The website provides a manual email fallback when delivery fails.
 
 The existing Node API and its separate email configuration remain in `backend/`. Its enquiry inbox does not receive submissions sent directly to FormSubmit.

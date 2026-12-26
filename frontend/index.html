@@ -620,7 +620,8 @@
       phoneHref: 'tel:+918171770163',
       whatsappHref: 'https://wa.me/918171770163',
       linkedin: 'https://www.linkedin.com/company/vypax-technologies/',
-      endpoint: 'https://formsubmit.co/ajax/vypaxtechnologies@gmail.com'
+      formEmail: 'vishnuchauhann911@gmail.com',
+      endpoint: 'https://formsubmit.co/ajax/vishnuchauhann911@gmail.com'
     };
 
     /* ============================================================
@@ -2797,7 +2798,7 @@
             ? 'Candidate Application'
             : ((form.getAttribute('data-form-type') || 'Business') + ' Enquiry').toUpperCase();
           const plainSummary = formatPlainTextPayload(leadId, formTitle, entries, leadSource);
-          const mailtoUrl = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Vypax ' + formTitle + ' (' + leadId + ')') + '&body=' + encodeURIComponent(plainSummary);
+          const mailtoUrl = 'mailto:' + CONTACT.formEmail + '?subject=' + encodeURIComponent('Vypax ' + formTitle + ' (' + leadId + ')') + '&body=' + encodeURIComponent(plainSummary);
 
           submitBtn.disabled = true;
           statusEl.className = 'form-status rounded-xl p-4 text-sm bg-cloud border border-borderLight text-navy';
@@ -2816,7 +2817,7 @@
             if (data && (data.success === 'true' || data.success === true)) {
               statusEl.className = 'form-status rounded-xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2';
               statusEl.innerHTML = '<div class="font-bold">Submission Received · Reference ID: ' + escapeHtml(leadId) + '</div>' +
-                '<p>Thank you. Your submission has been dispatched to <strong>' + CONTACT.emailDisplay + '</strong>. Please save your Reference ID for follow-up.</p>';
+                '<p>Thank you. Your submission has been dispatched to <strong>' + CONTACT.formEmail + '</strong>. Please save your Reference ID for follow-up.</p>';
               form.reset();
             } else {
               throw new Error('Activation or delivery required');
